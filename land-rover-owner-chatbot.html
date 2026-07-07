@@ -1,0 +1,4225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Land Rover Owner Concierge</title>
+  <style>
+    :root {
+      --jlr-black: #050806;
+      --jlr-green: #101713;
+      --jlr-gold: #d8c48b;
+      --jlr-champagne: #e8d9a6;
+      --jlr-cream: #f5efe3;
+      --jlr-border: rgba(216, 196, 139, 0.26);
+      --ink: #f6f1e8;
+      --muted: rgba(246, 241, 232, 0.62);
+      --paper: #070907;
+      --panel: rgba(17, 23, 19, 0.94);
+      --line: rgba(255, 255, 255, 0.12);
+      --green: #102019;
+      --green-2: #d8c48b;
+      --gold: #d8c48b;
+      --copper: #b58a53;
+      --blue: #607582;
+      --danger: #b86756;
+      --shadow: 0 34px 120px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 76% 4%, rgba(216, 196, 139, 0.14), transparent 30%),
+        radial-gradient(circle at 8% 72%, rgba(73, 98, 71, 0.16), transparent 32%),
+        linear-gradient(180deg, #070907 0%, #101511 58%, #070907 100%);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-width: 320px;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background:
+        radial-gradient(circle at 78% 8%, rgba(216, 196, 139, 0.12), transparent 30%),
+        linear-gradient(180deg, #070907 0%, #111713 46%, #080a08 100%);
+    }
+
+    .jlr-landing {
+      min-height: 100vh;
+      background: #fff;
+    }
+
+    .jlr-header {
+      min-height: clamp(72px, 7vw, 94px);
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border-bottom: 1px solid rgba(17, 19, 18, 0.10);
+    }
+
+    .jlr-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .jlr-logo img {
+      display: block;
+      width: auto;
+      height: clamp(45px, 4.6vw, 55px);
+      max-width: min(68vw, 210px);
+      object-fit: contain;
+    }
+
+    .jlr-panel-grid {
+      min-height: clamp(560px, calc(100vh - 150px), 820px);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: #030403;
+      overflow: hidden;
+    }
+
+    .jlr-panel {
+      position: relative;
+      min-height: inherit;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .jlr-panel::before {
+      content: "";
+      position: absolute;
+      inset: -4%;
+      z-index: -3;
+      background: var(--jlr-image) var(--jlr-position, center) / cover no-repeat;
+      filter: brightness(0.82) saturate(0.95) contrast(1.08);
+      transform: scale(1.035);
+      transition: transform 1.15s ease, filter 1.15s ease;
+    }
+
+    .jlr-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.22) 38%, rgba(0, 0, 0, 0.76)),
+        radial-gradient(circle at 50% 52%, rgba(255, 255, 255, 0.10), transparent 34%);
+    }
+
+    .jlr-panel:hover::before {
+      transform: scale(1.085);
+      filter: brightness(0.93) saturate(1.03) contrast(1.12);
+    }
+
+    .jlr-panel + .jlr-panel {
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .jlr-range {
+      --jlr-image: url("assets/model-range-rover.png");
+      --jlr-position: 54% center;
+    }
+
+    .jlr-defender {
+      --jlr-image: url("assets/model-defender.png");
+      --jlr-position: 55% 39%;
+    }
+
+    .jlr-discovery {
+      --jlr-image: url("assets/model-discovery.png");
+      --jlr-position: 56% center;
+    }
+
+    .jlr-jaguar {
+      --jlr-image: url("assets/jaguar-panel.png");
+      --jlr-position: center;
+    }
+
+    .jlr-brand-name {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(88%, 460px);
+      margin: 0;
+      color: #fff;
+      font-family: "Avenir Next", Manrope, "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(25px, 2.45vw, 46px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.06;
+      text-align: center;
+      text-transform: uppercase;
+      text-shadow: 0 18px 54px rgba(0, 0, 0, 0.78);
+      transform: translate(-50%, -50%);
+    }
+
+    .jlr-wordmark {
+      display: inline-block;
+      color: #fff;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-rendering: geometricPrecision;
+      -webkit-font-smoothing: antialiased;
+      text-shadow: 0 18px 54px rgba(0, 0, 0, 0.78);
+    }
+
+    .jlr-wordmark-range {
+      font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(21px, 1.8vw, 34px);
+      font-weight: 300;
+      letter-spacing: 0.26em;
+      transform: translateX(0.13em) scaleX(1.08);
+    }
+
+    .jlr-wordmark-defender {
+      font-family: "Eurostile Extended", "Microgramma D Extended", "Avenir Next", Manrope, "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(30px, 2.9vw, 54px);
+      font-weight: 900;
+      letter-spacing: 0.065em;
+      transform: translateX(0.035em) scaleX(1.13);
+    }
+
+    .jlr-wordmark-discovery {
+      font-family: "Eurostile Extended", "Microgramma D Extended", "Avenir Next", Manrope, "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(26px, 2.35vw, 45px);
+      font-weight: 900;
+      letter-spacing: 0.095em;
+      transform: translateX(0.047em) scaleX(1.12);
+    }
+
+    .jlr-wordmark-image {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 54px rgba(0, 0, 0, 0.78));
+    }
+
+    .jlr-wordmark-jaguar-image {
+      width: clamp(178px, 15.5vw, 264px);
+      opacity: 0.95;
+    }
+
+    .jlr-panel-cta {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(44px, 7.4vh, 84px);
+      display: grid;
+      justify-items: center;
+      gap: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      line-height: 1.25;
+      text-align: center;
+      text-transform: uppercase;
+      text-shadow: 0 12px 34px rgba(0, 0, 0, 0.80);
+      transform: translateX(-50%);
+      transition: transform 0.28s ease, color 0.28s ease;
+      white-space: nowrap;
+    }
+
+    .jlr-panel:hover .jlr-panel-cta {
+      color: #fff;
+      transform: translate(-50%, -4px);
+    }
+
+    .garage-connect {
+      padding: clamp(30px, 5vw, 54px) 0;
+      background:
+        radial-gradient(circle at 78% 10%, rgba(216, 196, 139, 0.12), transparent 34%),
+        linear-gradient(180deg, #070907 0%, #111713 58%, #070907 100%);
+    }
+
+    .garage-shell {
+      width: min(100% - 40px, 1120px);
+      margin: 0 auto;
+    }
+
+    .garage-card {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      background: #f5efe3;
+      box-shadow: 0 34px 120px rgba(0, 0, 0, 0.42);
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.72fr);
+    }
+
+    .garage-card .vehicle-visual {
+      min-height: 252px;
+    }
+
+    .garage-card .vehicle-visual img {
+      min-height: 252px;
+    }
+
+    .garage-card .vehicle-picker {
+      padding: 18px;
+      gap: 10px;
+      border-bottom: 0;
+      background: #f5efe3;
+      color: #101512;
+      align-content: center;
+    }
+
+    .garage-card .vehicle-picker h2 {
+      color: #101512;
+      letter-spacing: 0;
+      font-size: 14px;
+    }
+
+    .garage-card .field span {
+      color: #6d6253;
+      font-size: 12px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .garage-card .vehicle-picker select,
+    .garage-card .vehicle-picker input,
+    .garage-card .sync-button {
+      min-height: 46px;
+      border: 1px solid #d9cdbc;
+      background: #fff;
+      color: #050607;
+      font-size: 16px;
+    }
+
+    .garage-card .vehicle-picker select,
+    .garage-card .vehicle-picker input {
+      padding: 0 16px;
+    }
+
+    .garage-card .vehicle-picker input::placeholder {
+      color: #8a8073;
+    }
+
+    .garage-card .sync-button {
+      font-size: 16px;
+      justify-content: center;
+    }
+
+    .garage-card .sync-button:hover {
+      border-color: var(--gold);
+      color: #101512;
+    }
+
+    .jlr-plans {
+      padding: clamp(58px, 8vw, 104px) 0;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(216, 196, 139, 0.12), transparent 32%),
+        linear-gradient(180deg, #070907 0%, #111713 48%, #080a08 100%);
+      color: var(--ink);
+    }
+
+    .plans-shell {
+      width: min(100% - 40px, 1240px);
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .plans-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(280px, 0.46fr);
+      gap: clamp(22px, 5vw, 58px);
+      align-items: end;
+    }
+
+    .plans-kicker {
+      color: var(--gold);
+      font-size: clamp(24px, 3vw, 42px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .plans-head p {
+      margin: 0;
+      color: rgba(246, 241, 232, 0.66);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .activity-panel {
+      border: 1px solid rgba(216, 196, 139, 0.24);
+      border-radius: 8px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025)),
+        rgba(8, 11, 9, 0.86);
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.26);
+    }
+
+    .activity-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .activity-head h3 {
+      margin: 0;
+      color: #f8f3ea;
+      font-size: clamp(22px, 2.4vw, 34px);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .activity-head p,
+    .activity-summary {
+      margin: 0;
+      color: rgba(246, 241, 232, 0.62);
+      font-size: 13px;
+      line-height: 1.58;
+    }
+
+    .activity-head p {
+      max-width: 460px;
+    }
+
+    .activity-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .activity-pill {
+      min-height: 52px;
+      border: 1px solid rgba(216, 196, 139, 0.26);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+      color: #f7f0df;
+      padding: 10px 12px;
+      display: grid;
+      gap: 3px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .activity-pill strong {
+      font-size: 13px;
+      line-height: 1.15;
+    }
+
+    .activity-pill span {
+      color: rgba(216, 196, 139, 0.78);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .activity-pill:hover {
+      border-color: rgba(216, 196, 139, 0.72);
+      transform: translateY(-1px);
+    }
+
+    .activity-pill.is-selected {
+      background: rgba(216, 196, 139, 0.16);
+      border-color: var(--gold);
+      color: #fff8df;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .plan-card {
+      min-height: 292px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035)),
+        rgba(8, 11, 9, 0.9);
+      padding: 22px;
+      display: grid;
+      align-content: space-between;
+      gap: 22px;
+      box-shadow: 0 26px 90px rgba(0, 0, 0, 0.32);
+    }
+
+    .plan-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .plan-card.event-mobile {
+      border-color: rgba(216, 196, 139, 0.34);
+      background:
+        linear-gradient(90deg, rgba(6, 8, 7, 0.96) 0%, rgba(6, 8, 7, 0.78) 48%, rgba(126, 4, 17, 0.72) 100%),
+        url("assets/salone-mobile-milano.png") right center / cover no-repeat;
+    }
+
+    .plan-card.event-mobile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(216, 196, 139, 0.32), transparent 30%),
+        linear-gradient(180deg, rgba(7, 10, 8, 0.18), rgba(7, 10, 8, 0.7));
+      pointer-events: none;
+    }
+
+    .plan-card.event-jazz {
+      border-color: rgba(216, 196, 139, 0.34);
+      background:
+        linear-gradient(90deg, rgba(6, 8, 7, 0.97) 0%, rgba(6, 8, 7, 0.82) 46%, rgba(7, 10, 8, 0.58) 100%),
+        url("assets/gent-jazz-festival.png") right center / cover no-repeat;
+    }
+
+    .plan-card.event-jazz::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 25%, rgba(216, 196, 139, 0.2), transparent 28%),
+        linear-gradient(180deg, rgba(7, 10, 8, 0.2), rgba(7, 10, 8, 0.72));
+      pointer-events: none;
+    }
+
+    .plan-card.event-adventure {
+      border-color: rgba(216, 196, 139, 0.34);
+      background:
+        linear-gradient(90deg, rgba(6, 8, 7, 0.97) 0%, rgba(6, 8, 7, 0.8) 48%, rgba(18, 27, 20, 0.58) 100%),
+        url("assets/land-rover-owner-route.png") center center / cover no-repeat;
+    }
+
+    .plan-card.event-adventure::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(216, 196, 139, 0.22), transparent 32%),
+        linear-gradient(180deg, rgba(7, 10, 8, 0.12), rgba(7, 10, 8, 0.78));
+      pointer-events: none;
+    }
+
+    .plan-card.event-mobile p,
+    .plan-card.event-jazz p,
+    .plan-card.event-adventure p {
+      color: rgba(246, 241, 232, 0.76);
+    }
+
+    .plan-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: rgba(216, 196, 139, 0.86);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .plan-card h3 {
+      margin: 18px 0 0;
+      color: #f8f3ea;
+      font-size: clamp(24px, 2.7vw, 34px);
+      font-weight: 300;
+      line-height: 1.08;
+    }
+
+    .plan-card p {
+      margin: 14px 0 0;
+      color: rgba(246, 241, 232, 0.64);
+      font-size: 14px;
+      line-height: 1.66;
+    }
+
+    .plan-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .plan-actions button,
+    .plan-actions a {
+      min-height: 40px;
+      border: 1px solid rgba(216, 196, 139, 0.42);
+      border-radius: 8px;
+      background: rgba(216, 196, 139, 0.08);
+      color: #f8efd0;
+      padding: 9px 12px;
+      text-decoration: none;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .plan-actions .gold-action {
+      background: var(--gold);
+      color: #101512;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .plan-actions button:hover,
+    .plan-actions a:hover {
+      border-color: var(--gold);
+    }
+
+    .topbar {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 22px;
+      background: rgba(7, 10, 8, 0.96);
+      color: #f7f4ee;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(216, 196, 139, 0.72);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      letter-spacing: 0;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      color: #f8efd0;
+    }
+
+    .brand-title {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-title strong {
+      font-size: 15px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span,
+    .session span {
+      color: rgba(246, 241, 232, 0.54);
+      font-size: 13px;
+    }
+
+    .session {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .signal {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 5px rgba(216, 196, 139, 0.14);
+      flex: 0 0 auto;
+    }
+
+    .layout {
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      padding: clamp(22px, 4vw, 38px) 18px;
+      display: grid;
+      grid-template-columns: 318px minmax(420px, 1fr) 344px;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .owner-panel,
+    .chat-panel,
+    .recommend-panel {
+      background: linear-gradient(145deg, rgba(19, 25, 20, 0.94), rgba(8, 11, 9, 0.94));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      color: var(--ink);
+    }
+
+    .owner-panel {
+      display: grid;
+      grid-template-rows: 1fr;
+      overflow: hidden;
+    }
+
+    .vehicle-visual {
+      position: relative;
+      min-height: 230px;
+      background: #080a08;
+      overflow: hidden;
+    }
+
+    .vehicle-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.9) contrast(1.08);
+    }
+
+    .vehicle-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.74)),
+        radial-gradient(circle at 50% 58%, rgba(216, 196, 139, 0.16), transparent 48%);
+    }
+
+    .vehicle-summary {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 17px;
+      color: white;
+      z-index: 1;
+      display: grid;
+      gap: 6px;
+    }
+
+    .eyebrow {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .vehicle-summary h1,
+    .chat-title h2,
+    .recommend-panel h2,
+    .owner-block h2 {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .vehicle-summary h1 {
+      font-size: 25px;
+      line-height: 1.12;
+    }
+
+    .vehicle-summary p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .vehicle-picker {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 10, 8, 0.76);
+    }
+
+    .vehicle-picker h2 {
+      margin: 0 0 2px;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field span {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .vehicle-picker select,
+    .vehicle-picker input {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 0 11px;
+    }
+
+    .vehicle-picker select:focus,
+    .vehicle-picker input:focus {
+      border-color: var(--green-2);
+      outline: 3px solid rgba(176, 139, 85, 0.18);
+    }
+
+    .vehicle-picker option {
+      color: #101512;
+      background: #f6f1e8;
+    }
+
+    .owner-block {
+      padding: 16px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .owner-block h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      min-height: 78px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      display: grid;
+      align-content: space-between;
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      font-size: 20px;
+      line-height: 1.1;
+      word-break: break-word;
+    }
+
+    .owner-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .life-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .life-item {
+      min-height: 54px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 11px;
+      background:
+        linear-gradient(90deg, rgba(216, 196, 139, 0.15), rgba(255, 255, 255, 0.04)),
+        rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .life-item span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .life-item strong {
+      color: #f8efd0;
+      font-size: 17px;
+      line-height: 1.1;
+      text-align: right;
+    }
+
+    .owner-actions button,
+    .owner-actions a,
+    .sync-button,
+    .scheduler-confirm,
+    .primary-action,
+    .intent-strip button,
+    .send-button,
+    .quick button,
+    .rec-action {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--ink);
+      min-height: 40px;
+      padding: 9px 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .owner-actions button,
+    .owner-actions a {
+      justify-content: flex-start;
+      text-decoration: none;
+    }
+
+    .owner-actions button:hover,
+    .owner-actions a:hover,
+    .sync-button:hover,
+    .scheduler-confirm:hover,
+    .intent-strip button:hover,
+    .quick button:hover,
+    .rec-action:hover {
+      border-color: var(--green-2);
+      color: var(--gold);
+    }
+
+    .chat-panel {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: calc(100vh - 104px);
+      overflow: hidden;
+    }
+
+    .chat-head {
+      min-height: 112px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background:
+        linear-gradient(90deg, rgba(216, 196, 139, 0.12), rgba(255, 255, 255, 0.035)),
+        rgba(7, 10, 8, 0.96);
+    }
+
+    .chat-title {
+      min-width: 0;
+      display: grid;
+      gap: 7px;
+    }
+
+    .chat-title h2 {
+      font-size: 24px;
+      line-height: 1.16;
+      font-weight: 500;
+    }
+
+    .chat-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .intent-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .intent-strip button {
+      min-height: 34px;
+      padding: 7px 10px;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .intent-strip button:first-child {
+      background: var(--gold);
+      color: #101512;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .intent-strip button:first-child:hover {
+      color: #101512;
+      border-color: var(--gold);
+    }
+
+    .primary-action {
+      background: var(--gold);
+      color: #101512;
+      border-color: var(--gold);
+      flex: 0 0 auto;
+      font-weight: 800;
+    }
+
+    .primary-action:hover {
+      background: #f0dfa7;
+      border-color: var(--gold);
+    }
+
+    .messages {
+      padding: 20px;
+      overflow: auto;
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      background:
+        linear-gradient(rgba(7, 10, 8, 0.88), rgba(7, 10, 8, 0.88)),
+        repeating-linear-gradient(0deg, transparent, transparent 35px, rgba(216, 196, 139, 0.035) 36px);
+    }
+
+    .message {
+      width: min(680px, 100%);
+      display: grid;
+      gap: 8px;
+    }
+
+    .message.user {
+      justify-self: end;
+    }
+
+    .bubble {
+      border-radius: 8px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      line-height: 1.48;
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .user .bubble {
+      background: var(--gold);
+      color: #101512;
+      border-color: var(--gold);
+    }
+
+    .bot-label,
+    .user-label {
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .message.user .user-label {
+      justify-content: flex-end;
+    }
+
+    .scheduler-card {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.055);
+      padding: 12px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .scheduler-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .scheduler-field {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .scheduler-field span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .scheduler-field select {
+      width: 100%;
+      min-width: 0;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(4, 7, 5, 0.48);
+      color: var(--ink);
+      padding: 0 10px;
+    }
+
+    .scheduler-field select:focus {
+      border-color: var(--green-2);
+      outline: 3px solid rgba(176, 139, 85, 0.18);
+    }
+
+    .scheduler-confirm {
+      width: fit-content;
+      background: var(--gold);
+      color: #101512;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .composer {
+      border-top: 1px solid var(--line);
+      padding: 14px;
+      display: grid;
+      gap: 11px;
+      background: rgba(7, 10, 8, 0.96);
+    }
+
+    .quick {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .quick button {
+      min-height: 36px;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.055);
+      flex: 0 0 auto;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .input-row input {
+      min-width: 0;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+    }
+
+    .input-row input::placeholder,
+    .vehicle-picker input::placeholder {
+      color: rgba(246, 241, 232, 0.38);
+    }
+
+    .input-row input:focus {
+      border-color: var(--green-2);
+      outline: 3px solid rgba(176, 139, 85, 0.18);
+    }
+
+    .send-button {
+      background: var(--gold);
+      color: #101512;
+      border-color: var(--gold);
+      min-width: 108px;
+      font-weight: 800;
+    }
+
+    .recommend-panel {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      min-height: calc(100vh - 104px);
+      overflow: auto;
+    }
+
+    .recommend-panel h2 {
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    .rec-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .rec-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.055);
+      padding: 13px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .rec-card h3 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.28;
+    }
+
+    .rec-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .tag {
+      flex: 0 0 auto;
+      display: inline-flex;
+      min-height: 24px;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 12px;
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tag.copper {
+      background: var(--copper);
+    }
+
+    .tag.green {
+      background: var(--green-2);
+      color: #101512;
+    }
+
+    .tag.red {
+      background: var(--danger);
+    }
+
+    .rec-action {
+      width: fit-content;
+      min-height: 34px;
+      padding: 7px 10px;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .route-mini {
+      min-height: 136px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(176, 139, 85, 0.32) 0 4px, transparent 5px),
+        radial-gradient(circle at 68% 42%, rgba(75, 100, 113, 0.26) 0 5px, transparent 6px),
+        radial-gradient(circle at 45% 76%, rgba(154, 109, 67, 0.3) 0 5px, transparent 6px),
+        linear-gradient(135deg, rgba(216, 196, 139, 0.12), rgba(255, 255, 255, 0.035));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .route-line {
+      position: absolute;
+      inset: 20px 28px;
+      border-left: 3px solid rgba(216, 196, 139, 0.58);
+      border-bottom: 3px solid rgba(216, 196, 139, 0.58);
+      border-radius: 0 0 0 36px;
+      transform: skewX(-22deg);
+    }
+
+    .route-chip {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(7, 10, 8, 0.92);
+      color: var(--gold);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      max-width: 150px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 9px;
+      padding-top: 2px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      font-size: 13px;
+      align-items: start;
+    }
+
+    .timeline-row time {
+      color: var(--copper);
+      font-weight: 700;
+    }
+
+    .timeline-row span {
+      color: var(--muted);
+      line-height: 1.36;
+    }
+
+    .integration-strip {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.055);
+      display: grid;
+      gap: 10px;
+    }
+
+    .integration-strip h3 {
+      margin: 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+    }
+
+    .integration-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .integration-tags span {
+      min-height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 5px 8px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.055);
+      font-size: 12px;
+    }
+
+    .owner-world {
+      padding: clamp(58px, 7vw, 96px) clamp(18px, 4vw, 32px);
+      background:
+        radial-gradient(circle at 86% 4%, rgba(216, 196, 139, 0.13), transparent 31%),
+        linear-gradient(180deg, #050806 0%, #111713 48%, #050806 100%);
+      color: var(--ink);
+    }
+
+    .owner-world-header,
+    .owner-context-panel,
+    .owner-model-bar,
+    .next-best-actions,
+    .owner-world-grid {
+      width: min(100%, 1680px);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .owner-world-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.44fr);
+      gap: clamp(22px, 5vw, 72px);
+      align-items: end;
+      margin-bottom: 30px;
+    }
+
+    .owner-world-header h2 {
+      margin: 0;
+      color: #fffaf0;
+      font-size: clamp(46px, 7.4vw, 112px);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .owner-world-header p {
+      margin: 0;
+      color: rgba(246, 241, 232, 0.68);
+      font-size: clamp(16px, 1.6vw, 22px);
+      line-height: 1.48;
+    }
+
+    .owner-world-header .eyebrow {
+      margin-bottom: 16px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.26em;
+    }
+
+    .owner-context-panel {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.72fr) minmax(360px, 1fr) minmax(280px, 0.62fr);
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 34px;
+    }
+
+    .owner-context-card,
+    .compact-controls {
+      border: 1px solid var(--jlr-border);
+      border-radius: 18px;
+      background:
+        linear-gradient(145deg, rgba(216, 196, 139, 0.12), rgba(255, 255, 255, 0.035)),
+        rgba(10, 14, 11, 0.88);
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.28);
+    }
+
+    .owner-context-card {
+      min-height: 210px;
+      padding: clamp(22px, 3vw, 32px);
+      display: grid;
+      align-content: space-between;
+      gap: 18px;
+    }
+
+    .owner-context-card h3 {
+      margin: 10px 0 16px;
+      color: #fffaf0;
+      font-size: clamp(34px, 3.2vw, 52px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .owner-context-card p {
+      margin: 8px 0 0;
+      color: rgba(246, 241, 232, 0.68);
+      line-height: 1.5;
+    }
+
+    .owner-context-card strong {
+      color: var(--jlr-champagne);
+      font-weight: 700;
+    }
+
+    .connected-badge {
+      width: fit-content;
+      border: 1px solid rgba(216, 196, 139, 0.5);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: rgba(216, 196, 139, 0.16);
+      color: var(--jlr-champagne);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .owner-context-visual {
+      min-height: 210px;
+      overflow: hidden;
+      border: 1px solid var(--jlr-border);
+      border-radius: 18px;
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.30);
+    }
+
+    .owner-context-visual img {
+      min-height: 210px;
+    }
+
+    .owner-context-visual .vehicle-summary {
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      gap: 8px;
+    }
+
+    .owner-context-visual .vehicle-summary h1 {
+      font-size: clamp(28px, 3vw, 44px);
+      line-height: 1;
+    }
+
+    .compact-controls {
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+      align-content: center;
+    }
+
+    .compact-controls small {
+      color: rgba(246, 241, 232, 0.58);
+      line-height: 1.4;
+    }
+
+    .owner-model-bar {
+      display: grid;
+      grid-template-columns: minmax(440px, 1.2fr) minmax(300px, 0.48fr) minmax(240px, 0.3fr);
+      overflow: hidden;
+      margin-bottom: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background: #f5efe3;
+      color: #050607;
+      box-shadow: var(--shadow);
+    }
+
+    .owner-model-visual {
+      min-height: 280px;
+      border-radius: 0;
+    }
+
+    .owner-model-visual img {
+      min-height: 280px;
+    }
+
+    .owner-model-visual .vehicle-summary {
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      gap: 8px;
+    }
+
+    .owner-model-visual .vehicle-summary h1 {
+      font-size: clamp(30px, 3vw, 46px);
+      line-height: 1;
+    }
+
+    .owner-model-visual .vehicle-summary p {
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .owner-model-controls,
+    .model-summary {
+      padding: clamp(22px, 3vw, 34px);
+      border-left: 1px solid #d9cdbc;
+    }
+
+    .owner-model-controls {
+      display: grid;
+      align-content: center;
+      gap: 13px;
+    }
+
+    .owner-model-controls .field span {
+      color: #6d6253;
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .owner-model-controls select,
+    .owner-model-controls input {
+      width: 100%;
+      min-width: 0;
+      min-height: 52px;
+      border: 1px solid #d8c9b5;
+      border-radius: 8px;
+      background: #fffdf8;
+      color: #050607;
+      padding: 0 14px;
+      font-size: 17px;
+    }
+
+    .owner-model-controls select:focus,
+    .owner-model-controls input:focus {
+      border-color: var(--gold);
+      outline: 4px solid rgba(216, 196, 139, 0.28);
+    }
+
+    .owner-model-controls option {
+      color: #050607;
+      background: #fffdf8;
+    }
+
+    .owner-model-controls .sync-button {
+      width: 100%;
+      min-height: 50px;
+      background: #050806;
+      color: #f8efd0;
+      border-color: #050806;
+      font-weight: 800;
+    }
+
+    .model-summary {
+      display: grid;
+      align-content: center;
+      gap: 12px;
+      background:
+        linear-gradient(135deg, rgba(216, 196, 139, 0.18), rgba(255, 255, 255, 0.24)),
+        #f5efe3;
+    }
+
+    .model-summary strong {
+      color: #050607;
+      font-size: 21px;
+      line-height: 1.18;
+    }
+
+    .model-summary span {
+      color: #665c4f;
+      font-size: 15px;
+      line-height: 1.48;
+    }
+
+    .model-summary small {
+      width: fit-content;
+      border: 1px solid #d8c9b5;
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: #5f543f;
+      background: rgba(255, 255, 255, 0.46);
+      font-weight: 750;
+    }
+
+    .next-best-action {
+      max-width: 1500px;
+      margin: 48px auto 32px;
+      padding: 28px;
+      border: 1px solid rgba(226, 205, 143, 0.28);
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(226, 205, 143, 0.08), rgba(255, 255, 255, 0.025));
+      box-shadow: var(--shadow);
+    }
+
+    .nba-header {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .nba-header h2 {
+      margin: 0;
+      color: #e2cd8f;
+      font-size: clamp(34px, 4vw, 62px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nba-header p {
+      margin: 0;
+      color: #d7d0c3;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .nba-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .nba-card {
+      min-width: 0;
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      border-radius: 18px;
+      border: 1px solid rgba(226, 205, 143, 0.25);
+      background: rgba(255, 255, 255, 0.055);
+      color: #fff;
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.22);
+    }
+
+    .experience-card {
+      border: 1px solid rgba(216, 196, 139, 0.34);
+      border-radius: 18px;
+      background: #f7f0e3;
+      color: #050607;
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.22);
+    }
+
+    .lead-tag {
+      width: fit-content;
+      min-height: 25px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(181, 138, 83, 0.42);
+      border-radius: 999px;
+      background: rgba(216, 196, 139, 0.24);
+      color: #3b3121;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .opportunity-tag {
+      display: inline-flex;
+      width: fit-content;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(226, 205, 143, 0.16);
+      border: 1px solid rgba(226, 205, 143, 0.35);
+      color: #e2cd8f;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nba-card h3 {
+      margin: 14px 0 10px;
+      font-size: 26px;
+      color: #fff;
+      line-height: 1.12;
+    }
+
+    .nba-card p {
+      margin: 0;
+      color: #d7d0c3;
+      line-height: 1.45;
+    }
+
+    .nba-card strong {
+      display: block;
+      margin: 16px 0;
+      color: #e2cd8f;
+      line-height: 1.4;
+    }
+
+    .card-field {
+      display: grid;
+      gap: 3px;
+    }
+
+    .card-field span {
+      color: #9a7a45;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .nba-card button {
+      width: fit-content;
+      min-height: 40px;
+      border: 1px solid rgba(226, 205, 143, 0.52);
+      border-radius: 8px;
+      background: rgba(226, 205, 143, 0.14);
+      color: #f8efd0;
+      padding: 9px 12px;
+      font-weight: 800;
+    }
+
+    .nba-card button:hover {
+      background: #e2cd8f;
+      border-color: #e2cd8f;
+      color: #050607;
+    }
+
+    .owner-world-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.9fr) minmax(440px, 1.28fr) minmax(280px, 0.9fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .owner-column {
+      min-width: 0;
+      border: 1px solid var(--jlr-border);
+      border-radius: 22px;
+      padding: clamp(20px, 2.5vw, 30px);
+      background:
+        linear-gradient(145deg, rgba(19, 25, 20, 0.96), rgba(8, 11, 9, 0.96)),
+        #080b09;
+      box-shadow: var(--shadow);
+      display: grid;
+      align-content: start;
+      gap: 18px;
+    }
+
+    .concierge-column {
+      border-color: rgba(216, 196, 139, 0.48);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(216, 196, 139, 0.16), transparent 36%),
+        linear-gradient(145deg, rgba(18, 26, 20, 0.98), rgba(6, 9, 7, 0.98));
+      box-shadow:
+        0 34px 120px rgba(0, 0, 0, 0.46),
+        0 0 0 1px rgba(216, 196, 139, 0.12),
+        0 0 70px rgba(216, 196, 139, 0.08);
+    }
+
+    .owner-column h3 {
+      margin: 0;
+      color: #fffaf0;
+      font-size: clamp(29px, 3vw, 48px);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: 0;
+    }
+
+    .column-intro {
+      margin: 0;
+      color: rgba(246, 241, 232, 0.64);
+      line-height: 1.52;
+      font-size: 15px;
+    }
+
+    .card-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .experience-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 202px;
+      padding: 22px;
+      display: grid;
+      align-content: end;
+      gap: 12px;
+      isolation: isolate;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .experience-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(216, 196, 139, 0.64);
+      box-shadow: 0 28px 86px rgba(0, 0, 0, 0.28);
+    }
+
+    .experience-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: var(--card-image, linear-gradient(135deg, rgba(216, 196, 139, 0.16), rgba(255, 255, 255, 0.04))) center/cover no-repeat;
+      opacity: 0.18;
+      filter: saturate(0.86) contrast(1.08);
+    }
+
+    .experience-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(247, 240, 227, 0.56), rgba(247, 240, 227, 0.96)),
+        radial-gradient(circle at 80% 0%, rgba(216, 196, 139, 0.24), transparent 36%);
+    }
+
+    .experience-meta,
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      color: #7d6539;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .experience-card h4 {
+      margin: 0;
+      color: #050607;
+      font-size: clamp(22px, 2vw, 31px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .experience-card p {
+      margin: 0;
+      color: #5f5548;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .experience-actions,
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .experience-actions button,
+    .experience-actions a,
+    .card-actions button {
+      min-height: 42px;
+      border: 1px solid rgba(17, 23, 19, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.52);
+      color: #050607;
+      padding: 9px 13px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .experience-actions .gold-action,
+    .card-actions .gold-action {
+      background: var(--gold);
+      color: #050607;
+      border-color: var(--gold);
+    }
+
+    .experience-actions button:hover,
+    .experience-actions a:hover,
+    .card-actions button:hover {
+      border-color: var(--gold);
+      color: #050607;
+    }
+
+    .experience-actions .gold-action:hover,
+    .card-actions .gold-action:hover {
+      color: #050607;
+      background: #f0dfa7;
+    }
+
+    .card-actions .ghost {
+      background: transparent;
+      color: #372d1d;
+      border-color: rgba(181, 138, 83, 0.38);
+    }
+
+    .cultural-card-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .cultural-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: #f6eddb;
+      color: #050806;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid rgba(226, 205, 143, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+      min-height: 220px;
+      display: grid;
+      align-content: start;
+      gap: 0;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cultural-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: var(--card-image) center/cover no-repeat;
+      opacity: 0.11;
+      filter: saturate(0.9) contrast(1.05);
+    }
+
+    .cultural-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(246, 237, 219, 0.80), rgba(246, 237, 219, 0.98)),
+        radial-gradient(circle at 88% 0%, rgba(219, 196, 125, 0.28), transparent 36%);
+    }
+
+    .cultural-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(226, 205, 143, 0.72);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    .cultural-card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .opportunity-pill,
+    .model-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .opportunity-pill {
+      background: rgba(213, 185, 102, 0.35);
+      border: 1px solid rgba(120, 92, 30, 0.25);
+      color: #17140b;
+    }
+
+    .model-pill {
+      color: #7c6a35;
+    }
+
+    .cultural-card h3 {
+      color: #050806;
+      font-size: 24px;
+      line-height: 1.05;
+      margin: 0 0 10px;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .cultural-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: #7c6a35;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .cultural-card p {
+      color: #4d4638;
+      font-size: 14px;
+      line-height: 1.4;
+      margin: 0 0 14px;
+    }
+
+    .why-relevant {
+      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      padding-top: 12px;
+      margin-top: 12px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .why-relevant strong {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #7c6a35;
+    }
+
+    .why-relevant span {
+      color: #4d4638;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .cultural-card .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 0;
+    }
+
+    .cultural-card .card-actions button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 13px;
+      background: #dbc47d;
+      color: #050806;
+      font-weight: 900;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .cultural-card .card-actions button.ghost {
+      background: transparent;
+      border: 1px solid rgba(5, 8, 6, 0.25);
+      color: #050806;
+    }
+
+    .external-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+
+    .external-link-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(179, 143, 73, 0.55);
+      color: var(--jlr-gold);
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      padding: 0.7rem 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .external-link-button:hover {
+      background: rgba(179, 143, 73, 0.12);
+      border-color: var(--jlr-gold);
+      transform: translateY(-1px);
+    }
+
+    .coming-soon-card {
+      opacity: 0.92;
+      background: linear-gradient(145deg, rgba(226, 205, 143, 0.12), rgba(255, 255, 255, 0.035));
+    }
+
+    .owner-concierge-header {
+      margin-bottom: 28px;
+    }
+
+    .owner-concierge-header h3 {
+      margin: 12px 0 18px;
+    }
+
+    .concierge-invitation {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .chat-window {
+      min-height: 300px;
+      max-height: 360px;
+      border: 1px solid rgba(216, 196, 139, 0.28);
+      border-radius: 16px;
+    }
+
+    .chat-window.compact {
+      height: auto;
+      min-height: 330px;
+      max-height: 390px;
+      overflow-y: auto;
+    }
+
+    .history-toggle {
+      width: fit-content;
+      min-height: 32px;
+      border: 1px solid rgba(216, 196, 139, 0.38);
+      border-radius: 8px;
+      background: rgba(216, 196, 139, 0.1);
+      color: #f8efd0;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .chat-input {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+    }
+
+    .chat-input input {
+      min-width: 0;
+      min-height: 48px;
+      border: 1px solid rgba(216, 196, 139, 0.28);
+      border-radius: 14px;
+      padding: 0 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+    }
+
+    .chat-input input::placeholder {
+      color: rgba(246, 241, 232, 0.42);
+    }
+
+    .chat-input input:focus {
+      border-color: var(--green-2);
+      outline: 3px solid rgba(176, 139, 85, 0.18);
+    }
+
+    .technical-status {
+      padding: clamp(58px, 8vw, 96px) 0;
+      background: var(--jlr-cream);
+      color: #050607;
+    }
+
+    .technical-shell {
+      width: min(100% - 40px, 920px);
+      margin: 0 auto;
+    }
+
+    .technical-card {
+      border: 1px solid #d9cdbc;
+      border-radius: 22px;
+      background: var(--jlr-cream);
+      padding: clamp(24px, 4vw, 34px);
+      box-shadow: 0 26px 80px rgba(17, 19, 18, 0.08);
+    }
+
+    .technical-card h2 {
+      margin: 0 0 22px;
+      color: #050607;
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .technical-status .metrics {
+      gap: 14px;
+    }
+
+    .technical-status .metric {
+      min-height: 116px;
+      border-color: #d9cdbc;
+      background: #fffdf8;
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    .technical-status .metric span {
+      color: #6d6253;
+      font-size: 16px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .technical-status .metric strong {
+      color: #050607;
+      font-size: 28px;
+    }
+
+    @media (max-width: 1180px) {
+      .layout {
+        grid-template-columns: 290px minmax(420px, 1fr);
+      }
+
+      .recommend-panel {
+        grid-column: 1 / -1;
+        min-height: auto;
+      }
+
+      .rec-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .plan-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .owner-world-header,
+      .owner-context-panel,
+      .owner-model-bar,
+      .next-best-grid,
+      .owner-world-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .owner-model-controls,
+      .model-summary {
+        border-left: 0;
+        border-top: 1px solid #d9cdbc;
+      }
+
+      .chat-window {
+        max-height: 390px;
+      }
+
+      .concierge-column {
+        order: 1;
+      }
+
+      .cultural-column {
+        order: 2;
+      }
+
+      .drive-column {
+        order: 3;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .nba-header,
+      .nba-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .next-best-action {
+        margin: 32px 16px;
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .jlr-panel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-height: auto;
+      }
+
+      .jlr-panel {
+        min-height: 56vh;
+      }
+
+      .jlr-panel:nth-child(odd) {
+        border-left: 0;
+      }
+
+      .jlr-panel:nth-child(n + 3) {
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .jlr-panel::before,
+      .jlr-panel-cta {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .jlr-header {
+        min-height: 76px;
+      }
+
+      .jlr-logo img {
+        height: clamp(40px, 12vw, 50px);
+        max-width: 70vw;
+      }
+
+      .jlr-panel-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .jlr-panel {
+        min-height: 72vh;
+        border-left: 0 !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .jlr-panel:first-child {
+        border-top: 0;
+      }
+
+      .jlr-brand-name {
+        font-size: clamp(29px, 9vw, 44px);
+      }
+
+      .jlr-wordmark-range {
+        font-size: clamp(23px, 7.1vw, 38px);
+        letter-spacing: 0.25em;
+        transform: translateX(0.125em) scaleX(1.04);
+      }
+
+      .jlr-wordmark-defender {
+        font-size: clamp(31px, 9vw, 46px);
+        letter-spacing: 0.045em;
+        transform: translateX(0.025em) scaleX(1.06);
+      }
+
+      .jlr-wordmark-discovery {
+        font-size: clamp(29px, 8.3vw, 44px);
+        letter-spacing: 0.075em;
+        transform: translateX(0.038em) scaleX(1.08);
+      }
+
+      .jlr-wordmark-jaguar-image {
+        width: clamp(176px, 48vw, 248px);
+      }
+
+      .jlr-panel-cta {
+        bottom: 42px;
+        font-size: 11px;
+        white-space: normal;
+      }
+
+      .garage-card {
+        grid-template-columns: 1fr;
+      }
+
+      .garage-card .vehicle-visual,
+      .garage-card .vehicle-visual img {
+        min-height: 220px;
+      }
+
+      .owner-world {
+        padding: 42px 14px;
+      }
+
+      .owner-world-header h2 {
+        font-size: clamp(42px, 14vw, 62px);
+      }
+
+      .owner-model-visual,
+      .owner-model-visual img {
+        min-height: 250px;
+      }
+
+      .owner-context-panel {
+        gap: 14px;
+      }
+
+      .owner-context-card,
+      .compact-controls {
+        padding: 18px;
+      }
+
+      .owner-model-controls,
+      .model-summary,
+      .owner-column {
+        padding: 18px;
+      }
+
+      .next-best-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .concierge-column {
+        order: 1;
+      }
+
+      .cultural-column {
+        order: 2;
+      }
+
+      .drive-column {
+        order: 3;
+      }
+
+      .chat-input {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-actions button,
+      .experience-actions a,
+      .send-button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+
+      .chat-panel {
+        order: 1;
+        min-height: 72vh;
+      }
+
+      .owner-panel {
+        order: 2;
+      }
+
+      .recommend-panel {
+        order: 3;
+      }
+
+      .rec-list {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-head {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .primary-action,
+      .send-button {
+        width: 100%;
+      }
+
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+
+      .scheduler-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plans-head {
+        grid-template-columns: 1fr;
+      }
+
+      .activity-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .technical-status .metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="jlr-landing" aria-label="JLR brand selection">
+    <header class="jlr-header">
+      <a class="jlr-logo" href="#owner-world" aria-label="JLR home">
+        <img src="assets/jlr-official-logo.png" alt="JLR">
+      </a>
+    </header>
+    <div class="jlr-panel-grid">
+      <a class="jlr-panel jlr-range" href="https://www.rangerover.com/es-es/index.html" aria-label="Explore Range Rover">
+        <h1 class="jlr-brand-name"><span class="jlr-wordmark jlr-wordmark-range">Range Rover</span></h1>
+        <span class="jlr-panel-cta">Explore Range Rover</span>
+      </a>
+      <a class="jlr-panel jlr-defender" href="https://www.landrover.es/defender/index.html" aria-label="Explore Defender">
+        <h1 class="jlr-brand-name"><span class="jlr-wordmark jlr-wordmark-defender">Defender</span></h1>
+        <span class="jlr-panel-cta">Explore Defender</span>
+      </a>
+      <a class="jlr-panel jlr-discovery" href="https://www.landrover.es/discovery/index.html" aria-label="Explore Discovery">
+        <h1 class="jlr-brand-name"><span class="jlr-wordmark jlr-wordmark-discovery">Discovery</span></h1>
+        <span class="jlr-panel-cta">Explore Discovery</span>
+      </a>
+      <a class="jlr-panel jlr-jaguar" href="https://www.jaguar.com/es-es/jdx/index.html" aria-label="Explore Jaguar">
+        <h1 class="jlr-brand-name">
+          <img class="jlr-wordmark-image jlr-wordmark-jaguar-image" src="assets/jaguar-wordmark.png" alt="Jaguar">
+        </h1>
+        <span class="jlr-panel-cta">Explore Jaguar</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="owner-world" id="owner-world" aria-label="Land Rover Owner World">
+    <div class="owner-world-header">
+      <div>
+        <p class="eyebrow">Private owner club</p>
+        <h2>Land Rover Owner World</h2>
+      </div>
+      <p>A private owner experience combining cultural invitations, intelligent concierge support, curated Land Rover drives and build-your-own opportunities.</p>
+    </div>
+
+    <div class="owner-context-panel">
+      <section class="owner-context-card" aria-label="Owner context">
+        <div>
+          <span class="eyebrow">Welcome back</span>
+          <h3>Rosa Maria</h3>
+          <p>Connected model: <strong id="vehicleTitle">Defender 110 P400e</strong></p>
+          <p id="vehicleSub">ID LR-OWN-4826</p>
+        </div>
+        <span class="connected-badge">Connected</span>
+      </section>
+
+      <section class="owner-context-visual owner-model-visual vehicle-visual vehicle-defender" id="vehicleVisual" aria-label="Selected owner vehicle">
+        <img id="vehicleHeroImage" src="assets/owner-defender.png?v=defender-20260703" alt="Defender 110 P400e on a premium route">
+        <div class="vehicle-summary">
+          <span class="eyebrow">Connected garage</span>
+          <h1 id="modelSummaryTitle">Defender 110 P400e</h1>
+          <p id="modelSummaryText">Premium adventure, nature and authentic outdoor living.</p>
+        </div>
+      </section>
+
+      <div class="owner-model-controls compact-controls">
+        <label class="field" for="modelSelect">
+          <span>Model</span>
+          <select id="modelSelect">
+            <option value="defender">Defender 110 P400e</option>
+            <option value="sport">Range Rover Sport</option>
+            <option value="evoque">Range Rover Evoque</option>
+          </select>
+        </label>
+        <label class="field" for="carIdInput">
+          <span>Car ID</span>
+          <input id="carIdInput" type="text" value="LR-OWN-4826" placeholder="E.g. LR-8742-MAD" autocomplete="off">
+        </label>
+        <button class="sync-button" type="button" data-command="sync">Sync ID</button>
+        <small id="sessionLabel">Defender 110 P400e - LR-OWN-4826</small>
+      </div>
+    </div>
+
+    <section class="next-best-action" aria-label="Next Best Action" hidden>
+      <div class="nba-header">
+        <div>
+          <p class="eyebrow">Commercial intelligence</p>
+          <h2>Next Best Action</h2>
+        </div>
+        <p id="nextBestSummary">Owner recommendations based on model, vehicle status, lifestyle fit and commercial opportunity.</p>
+      </div>
+      <div class="nba-grid" id="nextBestActions"></div>
+    </section>
+
+    <div class="owner-world-grid">
+      <section class="owner-column cultural-column" aria-label="Cultural Events">
+        <p class="eyebrow">Curated invitations</p>
+        <h3>Cultural Events</h3>
+        <p class="column-intro">Premium invitations that place the owner relationship before the vehicle data.</p>
+        <div class="card-list cultural-card-list" id="culturalEvents"></div>
+      </section>
+
+      <section class="owner-column concierge-column" id="owner-concierge" aria-label="Owner Concierge">
+        <div class="owner-concierge-header">
+          <p class="eyebrow">PRIVATE ASSISTANT</p>
+          <h3>Owner Concierge</h3>
+          <p class="concierge-invitation">Welcome. I am your Land Rover Owner Concierge. How may I assist you today? I can help you explore a cultural invitation, arrange a Land Rover test drive, or check when your vehicle should visit the workshop.</p>
+        </div>
+
+        <div class="chat-window compact messages" id="messages" aria-live="polite"></div>
+
+        <form class="chat-input" id="chatForm">
+          <input id="chatInput" name="message" autocomplete="off" placeholder="Ask about cultural events, test drives or your next workshop visit...">
+          <button class="send-button" type="submit">Send</button>
+        </form>
+      </section>
+
+      <section class="owner-column drive-column" aria-label="Drive and Ownership Opportunities">
+        <p class="eyebrow">Next Land Rover</p>
+        <h3>Drive & Ownership Opportunities</h3>
+        <p class="column-intro">Test drives, routes and build-your-own opportunities designed as owner privileges.</p>
+        <div class="card-list" id="driveCards"></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="technical-status" id="technical-status" aria-label="Vehicle technical status">
+    <div class="technical-shell">
+      <div class="technical-card">
+        <h2>Vehicle Status</h2>
+        <div class="metrics" id="metrics"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const vehicles = {
+      defender: {
+        model: "Defender 110 P400e",
+        location: "Madrid",
+        km: "24,680 km",
+        ownerUse: "family adventure",
+        context: "Defender 110 P400e · owner escapes · connected care",
+        subtitle: "Madrid · 24,680 km · Warranty active",
+        heroImage: "assets/owner-defender.png",
+        heroAlt: "Defender 110 P400e on a premium route",
+        routeChip: "Sierra Norte · 122 km",
+        jlrPoints: "8,450",
+        jlrInvites: "2 invitations",
+        jlrBenefit: "Experience 4x4",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Madrid&destination=Sierra%20Norte%20de%20Madrid&waypoints=Buitrago%20del%20Lozoya%7CPuerto%20de%20Canencia&travelmode=driving",
+        metrics: [
+          ["Mileage", "24,680 km"],
+          ["Service", "1,320 km"],
+          ["Tyres", "68%"],
+          ["PHEV battery", "92%"]
+        ],
+        profile: {
+          brand: "Land Rover",
+          model: "Defender 110 P400e",
+          carId: "LR-OWN-4826",
+          location: "Madrid",
+          mileage: 24680,
+          serviceDueKm: 1320,
+          tyresCondition: 68,
+          phevBattery: 92,
+          power: {
+            ps: 404,
+            kw: 297,
+            torqueNm: 640
+          },
+          drivetrain: "AWD",
+          type: "Plug-in Hybrid",
+          engineDescription: "Petrol engine combined with an electric motor",
+          character: "premium adventure, outdoor lifestyle and authentic exploration",
+          electricRange: "up to 43 km WLTP in electric mode",
+          charging: "home or destination charging, with the battery currently at 92%",
+          towing: "designed for confident towing and outdoor use",
+          dimensions: "a full-size Defender body with generous cabin space",
+          bootSpace: "practical load space for weekend equipment and family travel",
+          offRoad: "AWD, Terrain Response and Defender geometry for authorised trail use",
+          warranty: "warranty active",
+          connectedServices: "connected owner services active"
+        },
+        service: "Your next service is due in 1,320 km. For your Defender 110 P400e, I would prepare Service A, cabin filter, hybrid-system check, tyre pressure review and any available workshop software update.",
+        route: "For your Defender, Sierra Norte is the right kind of route: panoramic tarmac, an authorised trail section, a viewpoint stop and a gentle mountain-pass return. It is 122 km, with charging points close by before you return to Madrid.",
+        event: "The strongest event angle is Gent Jazz Festival paired with a curated weekend route and optional authorised trail experience.",
+        upgrade: "If you are considering a change, I would compare your Defender with the Range Rover Sport PHEV for road comfort and the Defender 130 if you want more seats and capability. I can prepare a 24-hour drive with a mixed-use route.",
+        recommendations: [
+          ["Event", "Gent Jazz Festival", "Hospitality", "event", "copper"],
+          ["Route", "Sierra Norte with authorised trail", "122 km", "route", "green"],
+          ["Model", "Explore Range Rover Sport PHEV", "24 h", "testdrive", "blue"],
+          ["Care", "Service A + PHEV check", "1,320 km", "service", "red"]
+        ],
+        timeline: [
+          ["Today", "Propose owner experience and Sierra Norte route."],
+          ["7 days", "Reserve the event or send the plan to Maps."],
+          ["30 days", "Service, CRM and trade-in valuation."]
+        ]
+      },
+      sport: {
+        model: "Range Rover Sport",
+        location: "Barcelona",
+        km: "31,420 km",
+        ownerUse: "dynamic comfort",
+        context: "Range Rover Sport · premium escapes · predictive care",
+        subtitle: "Barcelona · 31,420 km · Active maintenance package",
+        heroImage: "assets/owner-range-rover-sport.png",
+        heroAlt: "Range Rover Sport in a premium setting",
+        routeChip: "Priorat · 186 km",
+        jlrPoints: "11,200",
+        jlrInvites: "3 invitations",
+        jlrBenefit: "Dynamic Drive",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Barcelona&destination=Priorat%2C%20Tarragona&waypoints=Montblanc%7CFalset&travelmode=driving",
+        metrics: [
+          ["Mileage", "31,420 km"],
+          ["Brakes", "74%"],
+          ["Tyres", "61%"],
+          ["Service", "3 months"]
+        ],
+        profile: {
+          brand: "Land Rover",
+          model: "Range Rover Sport",
+          carId: "LR-OWN-4826",
+          location: "Barcelona",
+          mileage: 31420,
+          serviceDueKm: null,
+          serviceDueText: "3 months",
+          tyresCondition: 61,
+          phevBattery: null,
+          power: {
+            ps: 460,
+            kw: 338,
+            torqueNm: 660
+          },
+          drivetrain: "AWD",
+          type: "Dynamic luxury SUV",
+          engineDescription: "refined performance powertrain with all-wheel drive",
+          character: "dynamic luxury, performance and VIP lifestyle",
+          electricRange: "available on PHEV versions depending on specification",
+          charging: "PHEV charging support is available on electrified Sport versions",
+          towing: "strong towing capability for premium travel and active weekends",
+          dimensions: "sporting proportions with a commanding cabin",
+          bootSpace: "generous luggage space for hotel, golf or weekend travel",
+          offRoad: "confident AWD capability with a road-biased dynamic character",
+          warranty: "active maintenance package",
+          connectedServices: "connected owner services active"
+        },
+        service: "Your Range Rover Sport has healthy brake and tyre margins, though wear should be checked before longer journeys. I would recommend pad inspection, alignment, navigation update and climate-control review.",
+        route: "For this model, I would prepare a Priorat route: flowing roads, viewpoints, a gastronomic stop and a motorway return. It avoids very narrow sections and prioritises stable surfaces to enjoy the suspension.",
+        event: "The strongest event angle is a VIP gastronomy, golf or wellness weekend connected to a performance road experience.",
+        upgrade: "If you want more silence and presence, Range Rover is the right reference. If you want to keep a dynamic feel with an efficient label, Range Rover Sport PHEV is the first test-drive candidate.",
+        recommendations: [
+          ["Event", "Salone del Mobile.Milano", "Design", "event", "copper"],
+          ["Route", "Panoramic Priorat", "186 km", "route", "green"],
+          ["Model", "Explore Range Rover", "Comfort", "testdrive", "blue"],
+          ["Care", "Brake and alignment check", "Journey", "service", "red"]
+        ],
+        timeline: [
+          ["Today", "Propose Priorat and a dynamic experience."],
+          ["14 days", "Reserve owner place with guest."],
+          ["45 days", "CRM: change to Range Rover or Sport PHEV."]
+        ]
+      },
+      evoque: {
+        model: "Range Rover Evoque",
+        location: "Valencia",
+        km: "18,905 km",
+        ownerUse: "city use and short escapes",
+        context: "Range Rover Evoque · urban design · short escapes",
+        subtitle: "Valencia · 18,905 km · Assistance active",
+        heroImage: "assets/owner-evoque.png",
+        heroAlt: "Range Rover Evoque in the city at dusk",
+        routeChip: "Calderona · 96 km",
+        jlrPoints: "6,780",
+        jlrInvites: "2 invitations",
+        jlrBenefit: "Design Preview",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&origin=Valencia&destination=Sierra%20Calderona&waypoints=Serra%2C%20Valencia%7CN%C3%A1quera&travelmode=driving",
+        metrics: [
+          ["Mileage", "18,905 km"],
+          ["Service", "5 months"],
+          ["Software", "Pending"],
+          ["Tyres", "72%"]
+        ],
+        profile: {
+          brand: "Land Rover",
+          model: "Range Rover Evoque",
+          carId: "LR-OWN-4826",
+          location: "Valencia",
+          mileage: 18905,
+          serviceDueKm: null,
+          serviceDueText: "5 months",
+          tyresCondition: 72,
+          phevBattery: null,
+          power: {
+            ps: 309,
+            kw: 227,
+            torqueNm: 540
+          },
+          drivetrain: "AWD",
+          type: "Compact premium SUV",
+          engineDescription: "compact premium powertrain with urban refinement",
+          character: "urban sophistication, design, fashion and contemporary culture",
+          electricRange: "available on plug-in hybrid versions depending on specification",
+          charging: "PHEV charging support is available on electrified Evoque versions",
+          towing: "suitable for lighter lifestyle towing depending on specification",
+          dimensions: "compact premium proportions for city use",
+          bootSpace: "practical space for daily life, short escapes and cultural weekends",
+          offRoad: "Land Rover capability in a compact urban format",
+          warranty: "assistance active",
+          connectedServices: "connected owner services active"
+        },
+        service: "For your Evoque, I would prioritise a software update, climate-control review, tyre condition check and parking-assist sensor clean. It is not urgent, but it is timely before the summer season.",
+        route: "For your Evoque, a short Sierra Calderona route fits perfectly: smooth roads, a viewpoint stop, lunch and a fast-road return. It is comfortable for guests and needs no off-road preparation.",
+        event: "The strongest event angle is Milan Design Week, Art Brussels or a private fashion/design evening.",
+        upgrade: "If you need more space without losing a premium format, Discovery Sport is the natural alternative. If you want to move up while keeping a contained footprint, Range Rover Velar would be a strong test.",
+        recommendations: [
+          ["Event", "Salone del Mobile.Milano", "Art", "event", "copper"],
+          ["Route", "Sierra Calderona", "96 km", "route", "green"],
+          ["Model", "Explore Velar or Discovery Sport", "Space", "testdrive", "blue"],
+          ["Care", "Software + climate control", "Preventive", "service", "red"]
+        ],
+        timeline: [
+          ["Today", "Propose design plan and Calderona route."],
+          ["10 days", "Send short route to Maps."],
+          ["60 days", "CRM: Velar or Discovery Sport test drive."]
+        ]
+      }
+    };
+
+    const modelLifestyleActivities = {
+      defender: {
+        positioning: "Premium adventure, outdoor lifestyle and authentic exploration.",
+        tone: "premium adventure"
+      },
+      sport: {
+        positioning: "Dynamic luxury, performance and VIP lifestyle.",
+        tone: "dynamic luxury"
+      },
+      evoque: {
+        positioning: "Urban sophistication, design, fashion and contemporary culture.",
+        tone: "urban sophistication"
+      }
+    };
+
+    const MODEL_BUSINESS_CONTEXT = {
+      defender: {
+        summary: "Best commercial path: activate an owner experience first, then convert into service and change exploration.",
+        recommendedEvent: {
+          tag: "Event lead",
+          title: "Recommended event",
+          reason: "Invite this owner to Gent Jazz Festival with a curated weekend route and authorised trail option.",
+          action: "Prepare invitation request",
+          command: "event"
+        },
+        serviceOpportunity: {
+          tag: "Service lead",
+          title: "Service opportunity",
+          reason: "Next service due in 1,320 km. Prepare Service A, PHEV check and tyre review.",
+          action: "Prepare appointment",
+          command: "service"
+        },
+        changeOpportunity: {
+          tag: "Test-drive lead",
+          title: "Change opportunity",
+          reason: "Suggest Defender 130 or Range Rover Sport PHEV experience within 30 days.",
+          action: "Register test-drive interest",
+          command: "testdrive"
+        }
+      },
+      sport: {
+        summary: "Best commercial path: premium lifestyle invitation, performance drive and PHEV/SV upsell conversation.",
+        recommendedEvent: {
+          tag: "Event lead",
+          title: "Recommended event",
+          reason: "Invite this owner to a VIP gastronomy weekend with performance-road routing and hotel partner options.",
+          action: "Prepare VIP proposal",
+          command: "event"
+        },
+        serviceOpportunity: {
+          tag: "Service lead",
+          title: "Service opportunity",
+          reason: "Service window in 3 months. Prepare brake, tyre, alignment and software review before longer journeys.",
+          action: "Prepare service check",
+          command: "service"
+        },
+        changeOpportunity: {
+          tag: "Upsell",
+          title: "Change opportunity",
+          reason: "Suggest Range Rover PHEV or Range Rover Sport SV experience for a high-intent owner conversation.",
+          action: "Create upsell lead",
+          command: "testdrive"
+        }
+      },
+      evoque: {
+        summary: "Best commercial path: design-led cultural invitation, urban drive and Velar/Sport PHEV upgrade interest.",
+        recommendedEvent: {
+          tag: "Event lead",
+          title: "Recommended event",
+          reason: "Invite this owner to Milan Design Week, Art Brussels or a private fashion/design evening.",
+          action: "Prepare design invitation",
+          command: "event"
+        },
+        serviceOpportunity: {
+          tag: "Retention",
+          title: "Service opportunity",
+          reason: "Software update pending. Prepare a light-touch owner care appointment before the summer season.",
+          action: "Prepare owner care",
+          command: "service"
+        },
+        changeOpportunity: {
+          tag: "Test-drive lead",
+          title: "Change opportunity",
+          reason: "Suggest Range Rover Velar or Range Rover Sport PHEV as a design-led step-up experience.",
+          action: "Register test-drive interest",
+          command: "testdrive"
+        }
+      }
+    };
+
+    const commercialProfiles = MODEL_BUSINESS_CONTEXT;
+
+    const culturalActivitiesByModel = {
+      defender: [
+        {
+          id: "defender-gent-jazz",
+          tag: "EVENT LEAD",
+          title: "Gent Jazz Festival + authorised trail weekend",
+          city: "Gent",
+          category: "Music & outdoor route",
+          image: "assets/gent-jazz-festival.png",
+          description: "A refined music weekend paired with scenic driving, assisted arrival and an optional authorised trail section.",
+          whyRelevant: "It blends culture with authentic exploration, giving a Defender owner an invitation that still feels adventurous.",
+          externalLinks: {
+            officialWebsite: "https://www.gentjazz.com/en",
+            programme: "https://www.gentjazz.com/en",
+            tickets: "https://www.gentjazz.com/en",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          primaryCta: "Send invitation request",
+          primaryCommand: "event",
+          secondaryCta: "Discuss route",
+          secondaryPrompt: "Discuss a Gent Jazz Festival weekend route for my Defender"
+        },
+        {
+          id: "defender-estate",
+          tag: "OWNER ADVENTURE",
+          title: "Private estate Defender Experience",
+          city: "Sierra Norte",
+          category: "Country lifestyle",
+          image: "assets/land-rover-owner-route.png",
+          description: "A premium outdoor day with authorised terrain, vehicle preparation, expert guidance and a country lunch.",
+          whyRelevant: "It reinforces capability, nature and owner pride without turning the experience into a technical briefing.",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          primaryCta: "Explore experience",
+          primaryCommand: "owner-experience",
+          secondaryCta: "Prepare route",
+          secondaryCommand: "route"
+        },
+        {
+          id: "defender-equestrian",
+          tag: "COUNTRY LUXURY",
+          title: "Equestrian weekend & country house lunch",
+          city: "Segovia",
+          category: "Outdoor culture",
+          image: "assets/model-defender.png",
+          description: "A countryside owner plan with equestrian hospitality, scenic roads and discreet retailer follow-up.",
+          whyRelevant: "It gives the Defender a premium rural context built around authenticity, space and confident arrival.",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          primaryCta: "Request invitation",
+          primaryCommand: "event",
+          secondaryCta: "Discuss with concierge",
+          secondaryPrompt: "Discuss an equestrian country weekend for my Defender"
+        },
+        {
+          id: "defender-open-air",
+          tag: "AUTHENTIC CULTURE",
+          title: "Open-air music and mountain escape",
+          city: "Sierra Norte",
+          category: "Adventure weekend",
+          image: "assets/land-rover-owner-route.png",
+          description: "A relaxed open-air cultural plan with viewpoints, a prepared vehicle checklist and a mountain restaurant stop.",
+          whyRelevant: "It keeps the tone informal and adventurous while making the Defender feel like the natural host of the plan.",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          primaryCta: "Create escape",
+          primaryCommand: "event",
+          secondaryCta: "Open Maps",
+          secondaryCommand: "route"
+        }
+      ],
+      sport: [
+        {
+          id: "sport-gastronomy",
+          tag: "VIP LIFESTYLE",
+          title: "VIP gastronomy weekend",
+          city: "Priorat",
+          category: "Hospitality",
+          image: "assets/owner-range-rover-sport.png",
+          description: "A curated hotel and gastronomy escape with a dynamic road approach, private table request and retailer follow-up.",
+          whyRelevant: "It positions the Range Rover Sport around performance, prestige and hospitality rather than simple travel.",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          primaryCta: "Request VIP proposal",
+          primaryCommand: "event",
+          secondaryCta: "Discuss itinerary",
+          secondaryPrompt: "Discuss a VIP gastronomy weekend for my Range Rover Sport"
+        },
+        {
+          id: "sport-golf",
+          tag: "RETENTION",
+          title: "Golf & wellness owner weekend",
+          city: "Private Club",
+          category: "Sport luxury",
+          image: "assets/model-range-rover.png",
+          description: "A discreet owner weekend with golf, wellness, premium transfers and a composed road route.",
+          whyRelevant: "It matches an active lifestyle while opening a natural conversation around PHEV or SV experiences.",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          primaryCta: "Reserve owner place",
+          primaryCommand: "event",
+          secondaryCta: "Discuss with concierge",
+          secondaryPrompt: "Discuss a golf and wellness owner weekend for my Range Rover Sport"
+        },
+        {
+          id: "sport-gent-jazz",
+          tag: "HOSPITALITY",
+          title: "Gent Jazz Festival with VIP arrival",
+          city: "Gent",
+          category: "Concerts & hospitality",
+          image: "assets/gent-jazz-festival.png",
+          description: "A music weekend framed around hospitality access, hotel arrival, destination lunch and a polished road route.",
+          whyRelevant: "Gent Jazz remains relevant, but the Sport version emphasises pace, comfort and a high-touch arrival.",
+          externalLinks: {
+            officialWebsite: "https://www.gentjazz.com/en",
+            programme: "https://www.gentjazz.com/en",
+            tickets: "https://www.gentjazz.com/en",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          primaryCta: "Send invitation request",
+          primaryCommand: "event",
+          secondaryCta: "Discuss VIP plan",
+          secondaryPrompt: "Discuss Gent Jazz VIP hospitality for my Range Rover Sport"
+        },
+        {
+          id: "sport-performance-hotel",
+          tag: "PRESTIGE",
+          title: "Performance road & luxury hotel escape",
+          city: "Catalonia",
+          category: "Dynamic luxury",
+          image: "assets/owner-range-rover-sport.png",
+          description: "A premium road experience with scenic sections, spa arrival and a private dinner recommendation.",
+          whyRelevant: "It lets the model's dynamic character lead the plan while keeping the experience refined and commercial.",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          primaryCta: "Explore experience",
+          primaryCommand: "owner-experience",
+          secondaryCta: "Prepare drive",
+          secondaryCommand: "route"
+        }
+      ],
+      evoque: [
+        {
+          id: "evoque-milan",
+          tag: "DESIGN LEAD",
+          title: "Milan Design Week private itinerary",
+          city: "Milano",
+          category: "Design week",
+          image: "assets/salone-mobile-milano.png",
+          description: "A design-led invitation with gallery access, boutique stops, restaurant booking and urban mobility support.",
+          whyRelevant: "It aligns the Evoque with contemporary design, fashion and city culture without borrowing Defender language.",
+          externalLinks: {
+            officialWebsite: "https://www.fuorisalone.it/en/info/milano-design-week",
+            programme: "https://www.fuorisalone.it/en",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: "https://www.salonemilano.it/en"
+          },
+          primaryCta: "Request invitation",
+          primaryCommand: "event",
+          secondaryCta: "Discuss itinerary",
+          secondaryPrompt: "Discuss Milan Design Week for my Range Rover Evoque"
+        },
+        {
+          id: "evoque-art-brussels",
+          tag: "OWNER BENEFIT",
+          title: "Art Brussels private preview",
+          city: "Brussels",
+          category: "Contemporary art",
+          image: "assets/owner-evoque.png",
+          description: "A private gallery evening with city arrival support, dining suggestion and a concierge follow-up.",
+          whyRelevant: "It reinforces the Evoque as a design-conscious urban companion for refined cultural moments.",
+          externalLinks: {
+            officialWebsite: "https://artbrussels.com/",
+            programme: "https://artbrussels.com/content-landingspage/",
+            tickets: "https://artbrussels.com/access-hours/",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          primaryCta: "Prepare preview invite",
+          primaryCommand: "event",
+          secondaryCta: "Discuss with concierge",
+          secondaryPrompt: "Discuss an Art Brussels private preview for my Evoque"
+        },
+        {
+          id: "evoque-fashion",
+          tag: "MODERN CULTURE",
+          title: "Fashion & design evening",
+          city: "Madrid",
+          category: "Fashion",
+          image: "assets/owner-evoque.png",
+          description: "An evening plan around a fashion presentation, private cocktail and a short urban design route.",
+          whyRelevant: "It makes the Evoque feel modern, compact and socially sharp, with no off-road cues.",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          primaryCta: "Request access",
+          primaryCommand: "event",
+          secondaryCta: "Plan city route",
+          secondaryPrompt: "Plan a fashion and design evening for my Evoque"
+        },
+        {
+          id: "evoque-gent-jazz",
+          tag: "CULTURAL PREMIUM",
+          title: "Gent Jazz boutique city weekend",
+          city: "Gent",
+          category: "Concerts & city stay",
+          image: "assets/gent-jazz-festival.png",
+          description: "A cultural city weekend with boutique hotel, jazz evening, gallery stop and elegant urban transfers.",
+          whyRelevant: "The shared event becomes Evoque-specific by focusing on city style, culture and compact premium mobility.",
+          externalLinks: {
+            officialWebsite: "https://www.gentjazz.com/en",
+            programme: "https://www.gentjazz.com/en",
+            tickets: "https://www.gentjazz.com/en",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          primaryCta: "Send invitation request",
+          primaryCommand: "event",
+          secondaryCta: "Discuss city plan",
+          secondaryPrompt: "Discuss a Gent Jazz boutique city weekend for my Evoque"
+        }
+      ]
+    };
+
+    const configuratorUrl = "https://www.rangerover.com/lr/es_es/l460_k27/4cy5r/ipr/personalise/bodystyle/?ds_a_caid=23791616803&a_caid=23791616803&ds_engine=google&gclsrc=aw.ds&gad_source=1&gad_campaignid=23791616803&gbraid=0AAAAADBo4TiS4dJgPv7hyhYrmUohiXXG6&gclid=CjwKCAjwu53SBhAhEiwAJzSLNsM8Ot8P2okebeW6dpO-JF9baEFCqwoHr6OnTLvt-WFRgmGPuPbVIBoCCx0QAvD_BwE";
+
+    const opportunities = [
+      {
+        title: "White Glove Test Drive",
+        meta: "24 h",
+        image: "assets/model-range-rover.png",
+        leadTag: "Test-drive lead",
+        description: "A 24-hour experience with collection, preferred route and retailer follow-up.",
+        externalLinks: {
+          officialWebsite: "",
+          programme: "",
+          tickets: "",
+          venue: "",
+          maps: "",
+          partner: ""
+        },
+        command: "whiteglove",
+        primaryLabel: "Explore test drive"
+      },
+      {
+        title: "Build Your Own Land Rover",
+        meta: "Configurator",
+        image: "assets/model-discovery.png",
+        leadTag: "Owner benefit",
+        description: "Configure your ideal model with colours, options and accessories.",
+        externalLinks: {
+          officialWebsite: configuratorUrl,
+          programme: "",
+          tickets: "",
+          venue: "",
+          maps: "",
+          partner: ""
+        },
+        command: "configurator",
+        primaryLabel: "Start configuring"
+      },
+      {
+        title: "Authorised Trail Route",
+        meta: "Owner route",
+        image: "assets/land-rover-owner-route.png",
+        leadTag: "Retention",
+        description: "A curated route with official trail access, viewpoints and charging stops.",
+        externalLinks: {
+          officialWebsite: "",
+          programme: "",
+          tickets: "",
+          venue: "",
+          maps: "",
+          partner: ""
+        },
+        command: "route",
+        primaryLabel: "View routes"
+      }
+    ];
+
+    const sharedDriveExperiences = opportunities;
+
+    const mockIntegrations = {
+      crm: {
+        system: "JLR Owner CRM",
+        ownerId: "CRM-OWN-4826",
+        segment: "Premium owner lifestyle",
+        consent: "owner-app consent simulated"
+      },
+      retailers: {
+        preferred: "Land Rover Madrid North",
+        backup: "Land Rover Las Rozas",
+        serviceMode: "retailer follow-up simulated"
+      },
+      leads: {
+        source: "Land Rover Owner World",
+        status: "mock lead created",
+        nextStepOwner: "Owner Concierge"
+      }
+    };
+
+    const modelDriveExperiences = {
+      defender: [
+        {
+          title: "Authorised trail route",
+          meta: "Outdoor",
+          image: "assets/land-rover-owner-route.png",
+          leadTag: "Owner benefit",
+          why: "Directly matches Defender's adventure positioning and increases owner engagement before service.",
+          description: "A Sierra Norte route with authorised trail, viewpoint, charging stop and vehicle preparation.",
+          action: "Open the curated route",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          command: "route",
+          primaryLabel: "Open Maps"
+        },
+        {
+          title: "Defender 130 comparison",
+          meta: "Capability",
+          image: "assets/model-defender.png",
+          leadTag: "Upsell",
+          why: "The owner already values capability; Defender 130 creates a credible family and space upgrade path.",
+          description: "A comparison focused on space, towing, family travel and authentic outdoor use.",
+          action: "Prepare comparison lead",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          command: "compare",
+          primaryLabel: "Compare"
+        }
+      ],
+      sport: [
+        {
+          title: "Performance road experience",
+          meta: "Dynamic luxury",
+          image: "assets/owner-range-rover-sport.png",
+          leadTag: "Owner benefit",
+          why: "It showcases the Sport's character and creates a qualified conversation around PHEV or SV.",
+          description: "A flowing-road route with lunch, viewpoints, hotel option and composed motorway return.",
+          action: "Prepare performance drive",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          command: "route",
+          primaryLabel: "Prepare drive"
+        },
+        {
+          title: "Range Rover PHEV / Sport SV",
+          meta: "Upgrade path",
+          image: "assets/model-range-rover.png",
+          leadTag: "Upsell",
+          why: "A premium Sport owner is a strong candidate for silence, power, presence or SV exclusivity.",
+          description: "A next-model conversation around executive comfort, performance and European availability.",
+          action: "Create upsell lead",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          command: "compare",
+          primaryLabel: "Compare"
+        }
+      ],
+      evoque: [
+        {
+          title: "Urban design route",
+          meta: "City",
+          image: "assets/owner-evoque.png",
+          leadTag: "Owner benefit",
+          why: "It connects Evoque to design, fashion and contemporary culture without feeling technical.",
+          description: "A short city route with gallery stops, dining suggestion, parking support and a polished arrival.",
+          action: "Prepare city drive",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          command: "route",
+          primaryLabel: "Prepare route"
+        },
+        {
+          title: "Range Rover Velar step-up",
+          meta: "Design upgrade",
+          image: "assets/model-range-rover.png",
+          leadTag: "Test-drive lead",
+          why: "Velar is the most natural design-led upgrade while Sport PHEV adds a performance alternative.",
+          description: "A step-up test-drive path for more presence, space and refined design language.",
+          action: "Register Velar interest",
+          externalLinks: {
+            officialWebsite: "",
+            programme: "",
+            tickets: "",
+            venue: "",
+            maps: "",
+            partner: ""
+          },
+          command: "compare",
+          primaryLabel: "Register interest"
+        }
+      ]
+    };
+
+    let activeVehicle = "defender";
+    let carId = "LR-OWN-4826";
+    const messages = [];
+    const messagesEl = document.querySelector("#messages");
+    const inputEl = document.querySelector("#chatInput");
+    const modelSelectEl = document.querySelector("#modelSelect");
+    const carIdInputEl = document.querySelector("#carIdInput");
+    const metricsEl = document.querySelector("#metrics");
+    const nextBestSummaryEl = document.querySelector("#nextBestSummary");
+    const nextBestActionsEl = document.querySelector("#nextBestActions");
+    const culturalEventsEl = document.querySelector("#culturalEvents");
+    const driveCardsEl = document.querySelector("#driveCards");
+    const vehicleVisualEl = document.querySelector("#vehicleVisual");
+    const vehicleHeroImageEl = document.querySelector("#vehicleHeroImage");
+    const modelSummaryTitleEl = document.querySelector("#modelSummaryTitle");
+    const modelSummaryTextEl = document.querySelector("#modelSummaryText");
+
+    function vehicle() {
+      return vehicles[activeVehicle];
+    }
+
+    function currentCarId() {
+      return carId || "no ID";
+    }
+
+    function heroImageUrl(data, key = activeVehicle) {
+      return `${data.heroImage}?v=${key}-20260703`;
+    }
+
+    function updateVehicleIdentity() {
+      const data = vehicle();
+      const idText = currentCarId();
+      document.querySelector("#vehicleTitle").textContent = data.model;
+      document.querySelector("#vehicleSub").textContent = `ID ${idText}`;
+      document.querySelector("#sessionLabel").textContent = `${data.model} - ${idText}`;
+      vehicleVisualEl.className = `owner-context-visual owner-model-visual vehicle-visual vehicle-${activeVehicle}`;
+      const nextHeroImage = heroImageUrl(data);
+      if (vehicleHeroImageEl.getAttribute("src") !== nextHeroImage) {
+        vehicleHeroImageEl.src = nextHeroImage;
+      }
+      vehicleHeroImageEl.alt = data.heroAlt;
+      modelSummaryTitleEl.textContent = data.model;
+      modelSummaryTextEl.textContent = modelLifestyleActivities[activeVehicle]?.positioning || data.ownerUse;
+      if (modelSelectEl.value !== activeVehicle) modelSelectEl.value = activeVehicle;
+      if (carIdInputEl.value !== carId) carIdInputEl.value = carId;
+    }
+
+    function syncCarId(showMessage = true) {
+      carId = carIdInputEl.value.trim();
+      updateVehicleIdentity();
+      if (showMessage) {
+        addMessage("assistant", `I have synchronised Car ID ${currentCarId()} with your ${vehicle().model}. I can now tailor invitations, routes, service planning and test-drive opportunities to this owner profile. Which next step should I prepare?`, [
+          { label: "Cultural events", command: "event" },
+          { label: "Service", command: "service" },
+          { label: "Test drive", command: "whiteglove" }
+        ]);
+        document.querySelector("#owner-world")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function setVehicle(key) {
+      activeVehicle = key;
+      updateVehicleIdentity();
+      renderMetrics();
+      renderNextBestActions();
+      renderCulturalEvents();
+      renderDriveCards();
+    }
+
+    function renderMetrics() {
+      metricsEl.innerHTML = "";
+      vehicle().metrics.forEach(([label, value]) => {
+        const metric = document.createElement("div");
+        metric.className = "metric";
+        metric.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
+        metricsEl.append(metric);
+      });
+    }
+
+    function renderNextBestActions() {
+      const profile = commercialProfiles[activeVehicle];
+      nextBestSummaryEl.textContent = profile.summary;
+      nextBestActionsEl.innerHTML = "";
+      [
+        profile.recommendedEvent,
+        profile.serviceOpportunity,
+        profile.changeOpportunity
+      ].forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "nba-card";
+        card.innerHTML = `
+          <span class="opportunity-tag">${item.tag}</span>
+          <h3>${item.title}</h3>
+          <p>${item.reason}</p>
+          <strong>${item.action}</strong>
+          <button type="button" data-prompt="Discuss ${item.title} for my ${vehicle().model}">Discuss with concierge</button>
+        `;
+        nextBestActionsEl.append(card);
+      });
+    }
+
+    function getCulturalActivitiesForModel(selectedModel) {
+      return culturalActivitiesByModel[selectedModel] || culturalActivitiesByModel.defender;
+    }
+
+    const externalLinkLabels = {
+      officialWebsite: "Official event website ↗",
+      programme: "Programme ↗",
+      tickets: "Tickets / visit info ↗",
+      venue: "Venue website ↗",
+      maps: "Open route / map ↗",
+      partner: "Partner website ↗"
+    };
+
+    function isValidExternalUrl(url) {
+      return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+    }
+
+    function externalLinksForItem(item, data = vehicle()) {
+      const links = {
+        officialWebsite: "",
+        programme: "",
+        tickets: "",
+        venue: "",
+        maps: "",
+        partner: "",
+        ...(item.externalLinks || {})
+      };
+      if (!links.maps && (item.command === "route" || item.secondaryCommand === "route") && data.mapsUrl) {
+        links.maps = data.mapsUrl;
+      }
+      return links;
+    }
+
+    function renderExternalEventLinks(externalLinks) {
+      const anchors = Object.entries(externalLinkLabels)
+        .filter(([key]) => isValidExternalUrl(externalLinks?.[key]))
+        .map(([key, label]) => `<a class="external-link-button" href="${externalLinks[key].trim()}" target="_blank" rel="noopener noreferrer">${label}</a>`)
+        .join("");
+      return anchors ? `<div class="external-links">${anchors}</div>` : "";
+    }
+
+    function renderCulturalEvents() {
+      const data = vehicle();
+      culturalEventsEl.innerHTML = "";
+      getCulturalActivitiesForModel(activeVehicle)
+        .forEach((eventItem) => {
+          const card = document.createElement("article");
+          const primaryAttr = eventItem.primaryCommand
+            ? `data-command="${eventItem.primaryCommand}"`
+            : `data-prompt="${eventItem.primaryPrompt}"`;
+          const secondaryAttr = eventItem.secondaryCommand
+            ? `data-command="${eventItem.secondaryCommand}"`
+            : `data-prompt="${eventItem.secondaryPrompt}"`;
+          const externalLinksMarkup = renderExternalEventLinks(externalLinksForItem(eventItem, data));
+          card.className = `cultural-card ${eventItem.id}`;
+          card.style.setProperty("--card-image", `url("${eventItem.image}")`);
+          card.innerHTML = `
+            <div class="cultural-card-top">
+              <span class="opportunity-pill">${eventItem.tag}</span>
+              <span class="model-pill">${data.model}</span>
+            </div>
+            <h3>${eventItem.title}</h3>
+            <div class="cultural-meta">
+              <span>${eventItem.city}</span>
+              <span>${eventItem.category}</span>
+            </div>
+            <p>${eventItem.description}</p>
+            <div class="why-relevant">
+              <strong>Why relevant</strong>
+              <span>${eventItem.whyRelevant}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="gold-action" ${primaryAttr} data-lead-title="${eventItem.title}" data-lead-category="${eventItem.category}">${eventItem.primaryCta}</button>
+              <button type="button" class="ghost" ${secondaryAttr} data-lead-title="${eventItem.title}" data-lead-category="${eventItem.category}">${eventItem.secondaryCta}</button>
+            </div>
+            ${externalLinksMarkup}
+          `;
+          culturalEventsEl.append(card);
+        });
+    }
+
+    function renderDriveCards() {
+      const data = vehicle();
+      driveCardsEl.innerHTML = "";
+      sharedDriveExperiences.forEach((experience) => {
+        const card = document.createElement("article");
+        const externalLinksMarkup = renderExternalEventLinks(externalLinksForItem(experience, data));
+        card.className = "experience-card drive-experience";
+        card.style.setProperty("--card-image", `url("${experience.image}")`);
+        card.innerHTML = `
+          <div class="experience-meta">
+            <span>${experience.meta}</span>
+            <span>${data.model}</span>
+          </div>
+          <span class="lead-tag">${experience.leadTag}</span>
+          <h4>${experience.title}</h4>
+          <p>${experience.description}</p>
+          <div class="experience-actions">
+            <button type="button" class="gold-action" data-command="${experience.command}">${experience.primaryLabel}</button>
+          </div>
+          ${externalLinksMarkup}
+        `;
+        driveCardsEl.append(card);
+      });
+    }
+
+    function addMessage(role, text, actions = [], kind = "text") {
+      messages.push({ role, text, actions, kind });
+      renderMessages();
+    }
+
+    function addSchedulerMessage() {
+      addMessage(
+        "assistant",
+        `Of course. Select the day, time and location for the next step with your ${vehicle().model}, Car ID ${currentCarId()}.`,
+        [],
+        "scheduler"
+      );
+    }
+
+    function scheduleDays() {
+      const days = [];
+      const base = new Date();
+      for (let offset = 1; days.length < 5; offset += 1) {
+        const date = new Date(base);
+        date.setDate(base.getDate() + offset);
+        if (date.getDay() === 0 || date.getDay() === 6) continue;
+        days.push({
+          value: date.toISOString().slice(0, 10),
+          label: date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })
+        });
+      }
+      return days;
+    }
+
+    function appointmentSites() {
+      const sites = {
+        Madrid: ["Land Rover Madrid North", "Land Rover Las Rozas", "Home collection"],
+        Barcelona: ["Land Rover Barcelona Diagonal", "Land Rover Sant Cugat", "Office collection"],
+        Valencia: ["Land Rover Valencia Centre", "Land Rover Paterna", "Home collection"]
+      };
+      return sites[vehicle().location] || ["Preferred retailer", "Home collection", "Owner app call"];
+    }
+
+    function buildScheduler() {
+      const card = document.createElement("div");
+      card.className = "scheduler-card";
+      const dayOptions = scheduleDays().map((day) => `<option value="${day.value}">${day.label}</option>`).join("");
+      const timeOptions = ["09:30", "11:00", "13:00", "16:30", "18:00"]
+        .map((time) => `<option value="${time}">${time}</option>`)
+        .join("");
+      const siteOptions = appointmentSites().map((site) => `<option value="${site}">${site}</option>`).join("");
+      card.innerHTML = `
+        <div class="scheduler-grid">
+          <label class="scheduler-field">
+            <span>Day</span>
+            <select data-schedule-day>${dayOptions}</select>
+          </label>
+          <label class="scheduler-field">
+            <span>Time</span>
+            <select data-schedule-time>${timeOptions}</select>
+          </label>
+          <label class="scheduler-field">
+            <span>Location</span>
+            <select data-schedule-site>${siteOptions}</select>
+          </label>
+        </div>
+        <button type="button" class="scheduler-confirm" data-command="confirm-schedule">Confirm appointment</button>
+      `;
+      return card;
+    }
+
+    function renderMessages() {
+      messagesEl.innerHTML = "";
+      const visibleMessages = messages.slice(-4);
+      visibleMessages.forEach((message) => {
+        const article = document.createElement("article");
+        article.className = "message " + (message.role === "user" ? "user" : "assistant");
+        const label = message.role === "user" ? "You" : "Owner Concierge";
+        const labelEl = document.createElement("div");
+        labelEl.className = message.role === "user" ? "user-label" : "bot-label";
+        labelEl.textContent = label;
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.textContent = message.text;
+        if (message.kind === "scheduler") {
+          bubble.append(buildScheduler());
+        }
+        article.append(labelEl, bubble);
+        messagesEl.append(article);
+      });
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function metricValue(label) {
+      const match = vehicle().metrics.find(([name]) => name.toLowerCase() === label.toLowerCase());
+      return match ? match[1] : "your next ownership window";
+    }
+
+    function conciergeContext() {
+      const data = vehicle();
+      return {
+        model: data.model,
+        service: metricValue("Service"),
+        points: data.jlrPoints,
+        route: data.route,
+        event: data.event,
+        upgrade: data.upgrade,
+        commercialSummary: commercialProfiles[activeVehicle].summary
+      };
+    }
+
+    function createMockLeadPayload(leadType, ctaLabel, extra = {}) {
+      const data = vehicle();
+      return {
+        leadType,
+        ctaLabel,
+        createdAt: new Date().toISOString(),
+        owner: {
+          name: "Rosa Maria",
+          carId: currentCarId(),
+          model: data.model,
+          location: data.location,
+          jlrPoints: data.jlrPoints
+        },
+        crm: mockIntegrations.crm,
+        retailer: mockIntegrations.retailers,
+        leadManagement: mockIntegrations.leads,
+        nextBestAction: commercialProfiles[activeVehicle].recommendedEvent.action,
+        ...extra
+      };
+    }
+
+    function logMockIntegration(leadType, ctaLabel, extra = {}) {
+      const payload = createMockLeadPayload(leadType, ctaLabel, extra);
+      console.log(`[JLR mock integration] ${leadType}`, payload);
+      return payload;
+    }
+
+    const invitationPreparedText = "With pleasure, Sir. Your invitation request has been prepared. You will receive the details on your phone shortly.";
+
+    function isInvitationIntent(message) {
+      const text = normaliseText(message);
+      return (
+        text.includes("invitation") ||
+        text.includes("invite") ||
+        text.includes("invitacion") ||
+        text.includes("invitación") ||
+        text.includes("invitacio") ||
+        text.includes("invitació") ||
+        text.includes("request invitation") ||
+        text.includes("send invitation request")
+      );
+    }
+
+    function prepareInvitationRequest() {
+      addMessage("assistant", invitationPreparedText);
+    }
+
+    function normaliseText(value) {
+      return value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function currentVehicleProfile() {
+      const data = vehicle();
+      return data.profile || vehicles.defender.profile;
+    }
+
+    function eventWithOfficialWebsiteForMessage(message) {
+      const text = normaliseText(message);
+      return getCulturalActivitiesForModel(activeVehicle).find((item) => {
+        const links = externalLinksForItem(item);
+        if (!isValidExternalUrl(links.officialWebsite)) return false;
+        const searchable = normaliseText(`${item.title} ${item.city} ${item.category}`);
+        return (
+          text.includes("cultural") ||
+          text.includes("event") ||
+          text.includes("jazz") ||
+          text.includes("gent") ||
+          searchable.split(/\s+/).some((word) => word.length > 4 && text.includes(word))
+        );
+      });
+    }
+
+    function getConciergeResponse(userMessage, context) {
+      const text = normaliseText(userMessage);
+      const profile = context.vehicleProfile;
+      const serviceDue = profile.serviceDueKm ? `${profile.serviceDueKm.toLocaleString("en-GB")} km` : profile.serviceDueText;
+      const mileage = `${profile.mileage.toLocaleString("en-GB")} km`;
+      const tyres = `${profile.tyresCondition}%`;
+      const battery = profile.phevBattery ? `${profile.phevBattery}%` : "not currently reported for this model";
+
+      if (isInvitationIntent(userMessage)) {
+        return { text: invitationPreparedText, actions: [] };
+      }
+
+      if (matches(text, ["cultural", "event", "events", "jazz", "gent", "milan", "design week", "art brussels", "programme", "programa"])) {
+        const officialEvent = eventWithOfficialWebsiteForMessage(userMessage);
+        if (officialEvent) {
+          return {
+            text: "Certainly. I can prepare the Land Rover invitation request and also open the official event website for the programme, dates and tickets. Would you like me to send the invitation request or open the event website?",
+            actions: [
+              { label: "Send invitation request", command: "event" },
+              { label: "Official event website", url: externalLinksForItem(officialEvent).officialWebsite },
+              { label: "Discuss route", prompt: `Discuss route for ${officialEvent.title}` }
+            ]
+          };
+        }
+        return {
+          text: `Certainly. I can prepare a cultural owner plan for your ${profile.model}, including invitation request, route context and hospitality notes. Would you like me to send the invitation request or discuss the route?`,
+          actions: [
+            { label: "Send invitation request", command: "event" },
+            { label: "Discuss route", prompt: "Discuss route for this cultural event" },
+            { label: "View all events", prompt: "Show me cultural events" }
+          ]
+        };
+      }
+
+      if (matches(text, ["power", "horsepower", "horse power", "hp", "bhp", "kw", "cv", "potencia", "potenci", "motor", "engine", "performance", "rendimiento", "prestaciones"])) {
+        if (profile.model === "Defender 110 P400e") {
+          return {
+            text: "Certainly. Your Defender 110 P400e has a combined system power of 297 kW / 404 PS, with 640 Nm of torque. It combines a petrol engine with an electric motor, giving you strong acceleration with plug-in hybrid efficiency. Would you like me to show performance, electric range, charging or towing details?",
+            actions: [
+              { label: "Performance details", prompt: "Show me performance details" },
+              { label: "Charging details", prompt: "Show charging details" },
+              { label: "Book test drive", command: "whiteglove" },
+              { label: "Compare Defender 130", command: "compare" }
+            ]
+          };
+        }
+        return {
+          text: `Certainly. Your ${profile.model} delivers ${profile.power.ps} PS, equivalent to ${profile.power.kw} kW, with ${profile.power.torqueNm} Nm of torque. It uses a ${profile.engineDescription}, with ${profile.drivetrain} traction for confident premium driving. Would you like performance, charging or test-drive details?`,
+          actions: [
+            { label: "Performance details", prompt: "Show me performance details" },
+            { label: "Charging details", prompt: "Show charging details" },
+            { label: "Book test drive", command: "whiteglove" }
+          ]
+        };
+      }
+
+      if (matches(text, ["vehicle id", "car id", "id car", "matricula", "identificador"])) {
+        return {
+          text: `Certainly. The vehicle ID currently linked to your owner profile is ${currentCarId()}. It is associated with your ${profile.model} in ${profile.location}, with ${mileage} recorded. Would you like vehicle, service or connected-services details?`,
+          actions: [
+            { label: "Vehicle details", prompt: "Tell me about my vehicle" },
+            { label: "Service", prompt: "When is my next service?" },
+            { label: "Connected services", prompt: "Tell me about connected services" }
+          ]
+        };
+      }
+
+      if (matches(text, ["battery", "charge", "charging", "phev", "electric", "range", "bateria", "carga", "carregar", "autonomia", "electric range"])) {
+        return {
+          text: `Certainly. Your ${profile.model} is a ${profile.type}. The PHEV battery status is ${battery}. ${profile.charging}. For daily use, I would prioritise overnight or destination charging so the vehicle is ready for refined electric driving before longer journeys. Would you like charging, electric range or service details?`,
+          actions: [
+            { label: "Electric range", prompt: "Tell me about electric range" },
+            { label: "Charging details", prompt: "Show charging details" },
+            { label: "Prepare service", command: "service" }
+          ]
+        };
+      }
+
+      if (matches(text, ["service", "maintenance", "revision", "revisio", "workshop", "taller", "mantenimiento", "servei"])) {
+        return {
+          text: `Certainly. Your next service for the ${profile.model} is due in ${serviceDue}. I would prepare an authorised retailer appointment and include software, tyres and hybrid-system checks where relevant. Shall I prepare the service request?`,
+          actions: [
+            { label: "Prepare service", command: "service" },
+            { label: "Tyre review", prompt: "Check my tyres" },
+            { label: "Contact retailer", command: "schedule" }
+          ]
+        };
+      }
+
+      if (matches(text, ["tyres", "tires", "ruedas", "neumaticos", "pneumatics", "pneumatics", "pneumaticos"])) {
+        return {
+          text: `Certainly. The tyre condition on your ${profile.model} is currently ${tyres}. That is usable, but I would include a pressure and tread review before a long weekend route or authorised trail. Would you like me to prepare a tyre review or service appointment?`,
+          actions: [
+            { label: "Tyre review", prompt: "Prepare a tyre review" },
+            { label: "Prepare service", command: "service" },
+            { label: "Weekend route", prompt: "Prepare a weekend escape" }
+          ]
+        };
+      }
+
+      if (matches(text, ["mileage", "kilometres", "kilometers", "km", "kilometraje", "quilometres", "quilometros"])) {
+        return {
+          text: `Certainly. Your ${profile.model} currently has ${mileage}. The next service window is ${serviceDue}, so it is a good moment to plan the next authorised retailer visit without urgency. Would you like service, tyre or trip-planning details?`,
+          actions: [
+            { label: "Prepare service", command: "service" },
+            { label: "Tyre review", prompt: "Check my tyres" },
+            { label: "Plan a route", prompt: "Prepare a weekend escape" }
+          ]
+        };
+      }
+
+      if (matches(text, ["tow", "towing", "remolque", "remolcar", "arrossegament"])) {
+        return {
+          text: `Certainly. Your ${profile.model} is well suited to confident premium travel. ${profile.towing}. If you are planning a trip with additional load, I would also check tyres, route profile and charging or fuel stops. Would you like towing, tyre or route details?`,
+          actions: [
+            { label: "Towing details", prompt: "Show towing details" },
+            { label: "Tyre review", prompt: "Check my tyres" },
+            { label: "Plan route", prompt: "Prepare a weekend escape" }
+          ]
+        };
+      }
+
+      if (matches(text, ["dimensions", "size", "boot", "space", "maletero", "dimensions", "espacio", "mides", "porta maletes"])) {
+        return {
+          text: `Of course. Your ${profile.model} offers ${profile.dimensions}, with ${profile.bootSpace}. It is designed to feel premium in daily use while still supporting travel and owner experiences. Would you like luggage, route or next-model comparison details?`,
+          actions: [
+            { label: "Route planning", prompt: "Prepare a weekend escape" },
+            { label: "Compare models", command: "compare" },
+            { label: "Configure next", command: "configurator" }
+          ]
+        };
+      }
+
+      if (matches(text, ["off-road", "offroad", "trail", "terrain", "4x4", "awd", "capability", "campo", "montana", "muntanya"])) {
+        return {
+          text: `Certainly. Your ${profile.model} has ${profile.drivetrain} and ${profile.offRoad}. I would only recommend authorised trails, prepared routing and a tyre check before leaving paved roads. Would you like me to prepare an authorised route?`,
+          actions: [
+            { label: "Authorised route", command: "route" },
+            { label: "Tyre review", prompt: "Check my tyres" },
+            { label: "Owner experience", command: "owner-experience" }
+          ]
+        };
+      }
+
+      if (matches(text, ["warranty", "insurance", "garantia", "seguro", "asseguranca", "assegurança"])) {
+        return {
+          text: `Of course. Your ${profile.model} shows ${profile.warranty}. For warranty, insurance or assistance questions, I would connect the owner profile with the authorised retailer or support team so the answer is precise to your contract. Would you like me to prepare a retailer follow-up?`,
+          actions: [
+            { label: "Contact retailer", command: "schedule" },
+            { label: "Service status", prompt: "When is my next service?" }
+          ]
+        };
+      }
+
+      if (matches(text, ["software", "update", "updates", "connected", "app", "services", "actualizacion", "actualitzacio", "conectado", "connectat"])) {
+        return {
+          text: `Certainly. Your ${profile.model} has ${profile.connectedServices}. I can include software and connected-services checks in the next retailer appointment, especially before longer journeys. Would you like me to prepare that request?`,
+          actions: [
+            { label: "Prepare service", command: "service" },
+            { label: "Connected services", prompt: "Tell me about connected services" }
+          ]
+        };
+      }
+
+      if (matches(text, ["benefit", "benefits", "points", "puntos", "punts", "loyalty", "owner benefit", "rewards"])) {
+        return {
+          text: `Of course. You currently have ${context.points} JLR points linked to your owner profile. These can support selected owner benefits, cultural invitations, service advantages or driving experiences. Would you like to see owner benefits or cultural invitations?`,
+          actions: [
+            { label: "Owner benefits", command: "owner-experience" },
+            { label: "Cultural events", prompt: "Cultural events" },
+            { label: "Weekend route", prompt: "Prepare a weekend escape" }
+          ]
+        };
+      }
+
+      if (matches(text, ["test drive", "white glove", "drive another", "probar", "prueba", "vull provar", "quiero probar", "provar altre", "another land rover"])) {
+        return {
+          text: `Certainly. I would recommend a White Glove Test Drive for your ${profile.model}: a 24-hour hosted experience, collection or delivery, a preferred route and a follow-up with the retailer. Would you like to register interest?`,
+          actions: [
+            { label: "Register interest", command: "whiteglove" },
+            { label: "Compare models", command: "compare" },
+            { label: "Configure next", command: "configurator" }
+          ]
+        };
+      }
+
+      if (matches(text, ["configure", "configuration", "configurator", "build", "next car", "new land rover", "colour", "color", "interior", "trim", "configurar", "nou land rover"])) {
+        return {
+          text: `Of course. I can start a Build Your Own Land Rover journey, using your ${profile.model} as the reference point for comfort, capability and lifestyle fit. Would you like to open the configurator or compare next-model options first?`,
+          actions: [
+            { label: "Start configuring", command: "configurator" },
+            { label: "Compare models", command: "compare" },
+            { label: "Test drive", command: "whiteglove" }
+          ]
+        };
+      }
+
+      if (matches(text, ["route", "journey", "trip", "escape", "weekend", "mountain", "sierra", "ruta", "escapada", "cap de setmana", "trail"])) {
+        return {
+          text: `Certainly. For your ${profile.model}, I would prepare a curated owner route with scenic stops, hospitality, vehicle preparation and authorised sections where relevant. Would you like me to open the suggested route?`,
+          actions: [
+            { label: "Open route", command: "route" },
+            { label: "Tyre review", prompt: "Check my tyres" },
+            { label: "Owner experience", command: "owner-experience" }
+          ]
+        };
+      }
+
+      if (matches(text, ["retailer", "dealer", "appointment", "concesionario", "retailer", "cita", "dealer", "distribuidor"])) {
+        return {
+          text: `Certainly. I can connect this request with the preferred Land Rover retailer, including vehicle context, service window and the next owner action. Would you like me to prepare an appointment?`,
+          actions: [
+            { label: "Prepare appointment", command: "schedule" },
+            { label: "Service request", command: "service" }
+          ]
+        };
+      }
+
+      if (matches(text, ["crm", "lead", "follow-up", "seguimiento", "oportunidad", "commercial"])) {
+        return {
+          text: "Certainly. I can prepare the appropriate next step for you, whether that is an invitation request, a workshop appointment, a test drive or next-model interest. Which would you like me to arrange first?",
+          actions: []
+        };
+      }
+
+      if (matches(text, ["my vehicle", "vehicle", "car", "model", "ownership", "coche", "cotxe", "mi land rover"])) {
+        return {
+          text: `Of course. Your ${profile.model} is a ${profile.type} with ${profile.drivetrain}, ${mileage}, service due in ${serviceDue}, tyres at ${tyres} and owner profile focused on ${profile.character}. What would you like to explore next?`,
+          actions: [
+            { label: "Power", prompt: "What is the power of my car?" },
+            { label: "Service", prompt: "When is my next service?" },
+            { label: "Charging", prompt: "Show charging details" }
+          ]
+        };
+      }
+
+      return {
+        text: "Of course. I can help with your Defender 110 P400e, ownership benefits, cultural invitations, curated routes, service, test drives or configuring your next Land Rover. What would you like to explore?",
+        actions: [
+          { label: "Vehicle details", prompt: "Tell me about my vehicle" },
+          { label: "Service", prompt: "When is my next service?" },
+          { label: "Test drive", command: "whiteglove" }
+        ]
+      };
+    }
+
+    function replyFor(text) {
+      return getConciergeResponse(text, {
+        vehicleProfile: currentVehicleProfile(),
+        culturalEvents: getCulturalActivitiesForModel(activeVehicle),
+        opportunities: sharedDriveExperiences,
+        vehicleStatus: vehicle().metrics,
+        points: vehicle().jlrPoints
+      });
+    }
+
+    function matches(text, words) {
+      return words.some((word) => text.includes(word));
+    }
+
+    function ask(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      addMessage("user", trimmed);
+      inputEl.value = "";
+      window.setTimeout(() => {
+        const answer = replyFor(trimmed);
+        addMessage("assistant", answer.text, answer.actions);
+      }, 180);
+    }
+
+    function sendMessage(text) {
+      ask(text);
+    }
+
+    function command(commandName, detail = {}) {
+      if (commandName === "schedule") {
+        addSchedulerMessage();
+        return;
+      }
+      if (commandName === "route") {
+        logMockIntegration("route_lead", detail.ctaLabel || "View routes", {
+          destination: detail.leadTitle || vehicle().routeChip,
+          category: detail.leadCategory || "Owner route",
+          mapsUrl: vehicle().mapsUrl
+        });
+        openRouteInMaps();
+        return;
+      }
+      if (commandName === "event") {
+        logMockIntegration("event_lead", detail.ctaLabel || "Send invitation request", {
+          recommendation: detail.leadTitle || "Curated cultural invitation",
+          category: detail.leadCategory || "Cultural event",
+          preferredRetailerAction: "send invitation and hospitality request"
+        });
+        prepareInvitationRequest();
+        return;
+      }
+      if (commandName === "service") {
+        logMockIntegration("service_lead", "Prepare service request", {
+          serviceWindow: metricValue("Service"),
+          preferredRetailerAction: "prepare appointment proposal"
+        });
+      }
+      if (commandName === "owner-experience") {
+        logMockIntegration("owner_benefit", detail.ctaLabel || "Explore experience", {
+          recommendation: detail.leadTitle || "Owner experience",
+          category: detail.leadCategory || "Owner benefit",
+          preferredRetailerAction: "check availability and prepare owner invite"
+        });
+      }
+      if (commandName === "whiteglove" || commandName === "testdrive") {
+        logMockIntegration("test_drive_lead", commandName === "whiteglove" ? "Explore test drive" : "Register test-drive interest", {
+          experience: "White Glove Test Drive",
+          followUpWindow: "30 days"
+        });
+      }
+      if (commandName === "configurator") {
+        logMockIntegration("configuration_lead", "Start configuring", {
+          destination: "Build Your Own Land Rover",
+          configuratorUrl
+        });
+        window.open(configuratorUrl, "_blank", "noopener");
+      }
+      const data = vehicle();
+      const idText = currentCarId();
+      const responses = {
+        leisure: `Certainly. I have prepared an owner plan for your ${data.model}: ${data.route} Would you like me to add a restaurant stop or vehicle preparation checklist?`,
+        service: `Certainly. I can prepare a service appointment for your ${data.model}, Car ID ${idText}. I would include preventive service, quick diagnosis and software updates if applicable. Shall I open the appointment selector?`,
+        history: `Certainly. Ownership summary for your ${data.model} (${idText}): maintenance is up to date, tyres are within range and assistance is active. Would you like service, tyre or warranty details?`,
+        event: invitationPreparedText,
+        "owner-experience": `Certainly. I have prepared the owner experience for ${data.model}: ${detail.leadTitle || "private estate access"}. It includes vehicle preparation, hospitality context and a refined itinerary. Would you like me to add a weekend route?`,
+        testdrive: `Certainly. I can arrange a curated test drive from your ${data.model}: 24-hour comparison, real-use route and a discreet follow-up. Would you like to register interest?`,
+        whiteglove: `Certainly. I can arrange a White Glove Test Drive for your ${data.model}: hosted 24-hour drive, home or office delivery and a real-use route. Would you like to register interest?`,
+        configurator: `Certainly. I have opened the Build Your Own Land Rover journey using your ${data.model} as the reference point. Would you like to compare next-model options or arrange a test drive?`,
+        "studio-interest": `Certainly. I have noted your Build Your Own Land Rover interest. Exterior colour, interior design and next-model configuration can now be discussed from your owner profile. Would you like to continue with configuration?`,
+        compare: `Certainly. I will keep your ${data.model} as the reference and compare comfort, capability, consumption, emissions label, seats, delivery and estimated value. Would you like a test drive or configuration next?`,
+        sync: `Car ID ${idText} is now synchronised with your ${data.model}. I can tailor vehicle care, invitations, routes and test-drive suggestions to this profile. What would you like to explore first?`
+      };
+      const commandActions = {
+        service: [
+          { label: "Choose appointment", command: "schedule" },
+          { label: "Tyre review", prompt: "Check my tyres" },
+          { label: "Connected services", prompt: "Tell me about connected services" }
+        ],
+        testdrive: [
+          { label: "White Glove", command: "whiteglove" },
+          { label: "Compare models", command: "compare" },
+          { label: "Configure next", command: "configurator" }
+        ],
+        whiteglove: [
+          { label: "Compare models", command: "compare" },
+          { label: "Configure next", command: "configurator" },
+          { label: "Route idea", prompt: "Prepare a weekend escape" }
+        ],
+        configurator: [
+          { label: "Compare models", command: "compare" },
+          { label: "Book test drive", command: "whiteglove" }
+        ],
+        compare: [
+          { label: "Book test drive", command: "whiteglove" },
+          { label: "Start configuring", command: "configurator" }
+        ],
+        "owner-experience": [
+          { label: "Prepare route", command: "route" },
+          { label: "Tyre review", prompt: "Check my tyres" }
+        ],
+        sync: [
+          { label: "Vehicle details", prompt: "Tell me about my vehicle" },
+          { label: "Service", prompt: "When is my next service?" },
+          { label: "Cultural events", prompt: "Cultural events" }
+        ]
+      };
+      addMessage("assistant", responses[commandName] || "Certainly. I have prepared that for you.", commandActions[commandName] || []);
+    }
+
+    function openRouteInMaps() {
+      const data = vehicle();
+      window.location.href = data.mapsUrl;
+    }
+
+    function confirmSchedule(card) {
+      const day = card.querySelector("[data-schedule-day]");
+      const time = card.querySelector("[data-schedule-time]");
+      const site = card.querySelector("[data-schedule-site]");
+      const dayLabel = day.selectedOptions[0].textContent;
+      const timeLabel = time.value;
+      const siteLabel = site.value;
+      addMessage("user", `Schedule appointment: ${dayLabel}, ${timeLabel}, ${siteLabel}.`);
+      addMessage("assistant", `Appointment pre-scheduled for your ${vehicle().model}, Car ID ${currentCarId()}: ${dayLabel} at ${timeLabel} in ${siteLabel}. Commercial action: send this to the preferred retailer with owner-app reminder. Shall I prepare final confirmation?`, [
+        { label: "Change appointment", command: "schedule" },
+        { label: "View history", command: "history" }
+      ]);
+    }
+
+    document.querySelector("#chatForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      sendMessage(inputEl.value);
+    });
+
+    modelSelectEl.addEventListener("change", (event) => {
+      setVehicle(event.target.value);
+      const topActivities = getCulturalActivitiesForModel(activeVehicle)
+        .slice(0, 2)
+        .map((item) => item.title)
+        .join(" and ");
+      addMessage("assistant", `I have updated your owner world for the ${vehicle().model}. The cultural recommendations now focus on ${topActivities}. Which experience should I prepare first?`, [
+        { label: "Cultural events", command: "event" },
+        { label: "Test drive", command: "whiteglove" },
+        { label: "Service", command: "service" }
+      ]);
+    });
+
+    carIdInputEl.addEventListener("input", () => {
+      carId = carIdInputEl.value.trim();
+      updateVehicleIdentity();
+    });
+
+    carIdInputEl.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        syncCarId();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      const promptButton = event.target.closest("[data-prompt]");
+      if (promptButton) {
+        sendMessage(promptButton.dataset.prompt);
+        return;
+      }
+      const commandButton = event.target.closest("[data-command]");
+      if (commandButton) {
+        if (commandButton.dataset.command === "confirm-schedule") {
+          const card = commandButton.closest(".scheduler-card");
+          if (card) confirmSchedule(card);
+          return;
+        }
+        if (commandButton.dataset.command === "sync") {
+          syncCarId();
+          return;
+        }
+        command(commandButton.dataset.command, {
+          ...commandButton.dataset,
+          ctaLabel: commandButton.textContent.trim()
+        });
+      }
+    });
+
+    Object.entries(vehicles).forEach(([key, data]) => {
+      const image = new Image();
+      image.src = heroImageUrl(data, key);
+    });
+
+    setVehicle(activeVehicle);
+    addMessage(
+      "assistant",
+      "Welcome. How may I assist you today?"
+    );
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
