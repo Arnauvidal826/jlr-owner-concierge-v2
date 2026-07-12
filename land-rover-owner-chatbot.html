@@ -65,11 +65,386 @@
     }
 
     .jlr-header {
-      min-height: clamp(72px, 7vw, 94px);
+      min-height: clamp(62px, 6vw, 76px);
       display: grid;
       place-items: center;
       background: #fff;
       border-bottom: 1px solid rgba(17, 19, 18, 0.10);
+    }
+
+    .owner-entry {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 82% 10%, rgba(216, 196, 139, 0.16), transparent 28%),
+        radial-gradient(circle at 12% 84%, rgba(56, 78, 55, 0.24), transparent 34%),
+        linear-gradient(135deg, #020403 0%, #0b120d 45%, #050806 100%);
+      color: var(--ink);
+    }
+
+    .connected-vehicle-hero {
+      width: min(100%, 1680px);
+      margin: 0 auto;
+      min-height: auto;
+      padding: 1.5rem 2rem 1.75rem;
+      display: grid;
+      gap: 1.15rem;
+      align-content: start;
+    }
+
+    .connected-hero-copy {
+      display: block;
+    }
+
+    .connected-hero-copy .eyebrow,
+    .vehicle-intelligence-panel .eyebrow,
+    .status-summary-head .eyebrow,
+    .demo-vehicle-selector summary {
+      color: var(--jlr-gold);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .connected-hero-copy > .eyebrow {
+      margin: 0;
+    }
+
+    .connected-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.8fr) minmax(460px, 1.35fr) minmax(280px, 0.8fr);
+      gap: 1.25rem;
+      align-items: stretch;
+      margin-bottom: 0.1rem;
+    }
+
+    .connected-hero-grid > * {
+      min-height: 420px;
+    }
+
+    .owner-profile-card,
+    .vehicle-intelligence-panel,
+    .vehicle-status-summary,
+    .demo-vehicle-selector {
+      border: 1px solid var(--jlr-border);
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(216, 196, 139, 0.12), rgba(255, 255, 255, 0.035)),
+        rgba(10, 14, 11, 0.88);
+      box-shadow: 0 26px 92px rgba(0, 0, 0, 0.34);
+    }
+
+    .owner-profile-card {
+      min-height: 420px;
+      height: auto;
+      padding: 1.4rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .owner-profile-card h2 {
+      margin: 6px 0 0;
+      color: #fffaf0;
+      font-size: clamp(2.6rem, 4.5vw, 4.8rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .owner-profile-card dl,
+    .vehicle-intelligence-panel dl {
+      margin: 0;
+      display: grid;
+      gap: 0.62rem;
+    }
+
+    .owner-profile-card div,
+    .vehicle-intelligence-panel div {
+      min-width: 0;
+    }
+
+    .owner-profile-card dt,
+    .vehicle-intelligence-panel dt {
+      color: rgba(216, 196, 139, 0.76);
+      font-size: 0.68rem;
+      font-weight: 850;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .owner-profile-card dd,
+    .vehicle-intelligence-panel dd {
+      margin: 4px 0 0;
+      color: #fffaf0;
+      font-size: 0.95rem;
+      line-height: 1.28;
+      overflow-wrap: break-word;
+    }
+
+    .connected-vehicle-card {
+      min-height: 420px;
+      height: auto;
+      overflow: hidden;
+      border-radius: 22px;
+    }
+
+    .connected-vehicle-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+    }
+
+    .connected-vehicle-card .vehicle-summary {
+      left: clamp(22px, 3vw, 38px);
+      right: clamp(22px, 3vw, 38px);
+      bottom: clamp(18px, 2vw, 28px);
+      gap: 0.45rem;
+    }
+
+    .connected-vehicle-card .vehicle-summary h1 {
+      font-size: clamp(2rem, 3.5vw, 4rem);
+      line-height: 1;
+    }
+
+    .connected-vehicle-card .vehicle-summary p {
+      max-width: 760px;
+      margin: 0;
+      color: rgba(255, 250, 240, 0.84);
+      font-size: clamp(0.9rem, 1.1vw, 1.15rem);
+      line-height: 1.28;
+    }
+
+    .vehicle-intelligence-panel {
+      min-height: 420px;
+      height: auto;
+      padding: 1.4rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .vehicle-intelligence-panel dl {
+      grid-template-columns: 1fr;
+    }
+
+    .vehicle-status-summary {
+      position: relative;
+      z-index: 1;
+      margin-top: 0.15rem;
+      padding: 1.2rem;
+      display: grid;
+      grid-template-columns: minmax(220px, 0.8fr) minmax(0, 4fr);
+      gap: 0.9rem;
+      align-items: stretch;
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .status-summary-head h2 {
+      margin: 6px 0 0;
+      color: #fffaf0;
+      font-size: clamp(1.8rem, 2.4vw, 3rem);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .status-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .status-summary-card {
+      min-height: 110px;
+      height: auto;
+      border: 1px solid rgba(216, 196, 139, 0.42);
+      border-radius: 16px;
+      padding: 1rem;
+      display: grid;
+      align-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255, 250, 240, 0.96), rgba(236, 223, 194, 0.92));
+      color: #060907;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 18px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .status-summary-card span {
+      color: rgba(62, 51, 34, 0.68);
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .status-summary-card strong {
+      color: #050806;
+      font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+      line-height: 1;
+    }
+
+    .status-summary-card small {
+      color: rgba(62, 51, 34, 0.72);
+      font-size: 0.8rem;
+      line-height: 1.25;
+    }
+
+    .demo-vehicle-selector {
+      padding: 0.85rem 1.25rem;
+      border-radius: 18px;
+      margin-top: 0;
+    }
+
+    .connected-car-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .connected-action-button {
+      border: 1px solid rgba(216, 189, 122, 0.45);
+      background: rgba(216, 189, 122, 0.12);
+      color: #f7f1e6;
+      border-radius: 999px;
+      padding: 0.78rem 1.05rem;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .connected-action-button:hover {
+      background: #d8bd7a;
+      color: #050806;
+      transform: translateY(-1px);
+    }
+
+    .connected-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .connected-modal {
+      width: min(560px, 92vw);
+      max-height: min(760px, 92vh);
+      overflow: auto;
+      border: 1px solid rgba(216, 189, 122, 0.45);
+      border-radius: 28px;
+      background: linear-gradient(145deg, #11180f, #050806);
+      color: #f7f1e6;
+      padding: 2rem;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+    }
+
+    .connected-modal h3 {
+      margin: 0 0 0.8rem;
+      color: #fffaf0;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      font-weight: 450;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .connected-modal p {
+      color: rgba(247, 241, 230, 0.74);
+      line-height: 1.45;
+    }
+
+    .connected-modal input {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid rgba(216, 189, 122, 0.35);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #fffaf0;
+      padding: 0 0.9rem;
+      margin-top: 0.6rem;
+    }
+
+    .connected-modal .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin: 1.25rem 0;
+    }
+
+    .connected-modal .metric-card {
+      border: 1px solid rgba(216, 189, 122, 0.24);
+      border-radius: 16px;
+      background: #f6f0e4;
+      color: #050806;
+      padding: 1rem;
+    }
+
+    .connected-modal .metric-card span {
+      display: block;
+      color: rgba(5, 8, 6, 0.62);
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .connected-modal .metric-card strong {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 1.25rem;
+      line-height: 1.05;
+    }
+
+    .connected-modal-note {
+      margin: 1rem 0 0;
+      color: rgba(247, 241, 230, 0.52);
+      font-size: 0.84rem;
+    }
+
+    .connected-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .connected-modal-actions a,
+    .connected-modal-actions button {
+      border: 1px solid rgba(216, 189, 122, 0.45);
+      border-radius: 999px;
+      background: transparent;
+      color: #f7f1e6;
+      padding: 0.8rem 1.1rem;
+      font-weight: 850;
+      text-decoration: none;
+    }
+
+    .connected-modal-actions .primary {
+      background: #d8bd7a;
+      color: #050806;
+    }
+
+    .demo-vehicle-selector summary {
+      cursor: pointer;
+      width: fit-content;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+    }
+
+    .demo-vehicle-selector .compact-controls {
+      margin-top: 0.85rem;
+      box-shadow: none;
     }
 
     .jlr-logo {
@@ -82,171 +457,9 @@
     .jlr-logo img {
       display: block;
       width: auto;
-      height: clamp(45px, 4.6vw, 55px);
+      height: clamp(36px, 4vw, 46px);
       max-width: min(68vw, 210px);
       object-fit: contain;
-    }
-
-    .jlr-panel-grid {
-      min-height: clamp(560px, calc(100vh - 150px), 820px);
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      background: #030403;
-      overflow: hidden;
-    }
-
-    .jlr-panel {
-      position: relative;
-      min-height: inherit;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      isolation: isolate;
-      color: #fff;
-      text-decoration: none;
-    }
-
-    .jlr-panel::before {
-      content: "";
-      position: absolute;
-      inset: -4%;
-      z-index: -3;
-      background: var(--jlr-image) var(--jlr-position, center) / cover no-repeat;
-      filter: brightness(0.82) saturate(0.95) contrast(1.08);
-      transform: scale(1.035);
-      transition: transform 1.15s ease, filter 1.15s ease;
-    }
-
-    .jlr-panel::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.22) 38%, rgba(0, 0, 0, 0.76)),
-        radial-gradient(circle at 50% 52%, rgba(255, 255, 255, 0.10), transparent 34%);
-    }
-
-    .jlr-panel:hover::before {
-      transform: scale(1.085);
-      filter: brightness(0.93) saturate(1.03) contrast(1.12);
-    }
-
-    .jlr-panel + .jlr-panel {
-      border-left: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .jlr-range {
-      --jlr-image: url("assets/model-range-rover.png");
-      --jlr-position: 54% center;
-    }
-
-    .jlr-defender {
-      --jlr-image: url("assets/model-defender.png");
-      --jlr-position: 55% 39%;
-    }
-
-    .jlr-discovery {
-      --jlr-image: url("assets/model-discovery.png");
-      --jlr-position: 56% center;
-    }
-
-    .jlr-jaguar {
-      --jlr-image: url("assets/jaguar-panel.png");
-      --jlr-position: center;
-    }
-
-    .jlr-brand-name {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(88%, 460px);
-      margin: 0;
-      color: #fff;
-      font-family: "Avenir Next", Manrope, "Helvetica Neue", Arial, sans-serif;
-      font-size: clamp(25px, 2.45vw, 46px);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      line-height: 1.06;
-      text-align: center;
-      text-transform: uppercase;
-      text-shadow: 0 18px 54px rgba(0, 0, 0, 0.78);
-      transform: translate(-50%, -50%);
-    }
-
-    .jlr-wordmark {
-      display: inline-block;
-      color: #fff;
-      line-height: 1;
-      text-transform: uppercase;
-      white-space: nowrap;
-      text-rendering: geometricPrecision;
-      -webkit-font-smoothing: antialiased;
-      text-shadow: 0 18px 54px rgba(0, 0, 0, 0.78);
-    }
-
-    .jlr-wordmark-range {
-      font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
-      font-size: clamp(21px, 1.8vw, 34px);
-      font-weight: 300;
-      letter-spacing: 0.26em;
-      transform: translateX(0.13em) scaleX(1.08);
-    }
-
-    .jlr-wordmark-defender {
-      font-family: "Eurostile Extended", "Microgramma D Extended", "Avenir Next", Manrope, "Helvetica Neue", Arial, sans-serif;
-      font-size: clamp(30px, 2.9vw, 54px);
-      font-weight: 900;
-      letter-spacing: 0.065em;
-      transform: translateX(0.035em) scaleX(1.13);
-    }
-
-    .jlr-wordmark-discovery {
-      font-family: "Eurostile Extended", "Microgramma D Extended", "Avenir Next", Manrope, "Helvetica Neue", Arial, sans-serif;
-      font-size: clamp(26px, 2.35vw, 45px);
-      font-weight: 900;
-      letter-spacing: 0.095em;
-      transform: translateX(0.047em) scaleX(1.12);
-    }
-
-    .jlr-wordmark-image {
-      display: block;
-      width: auto;
-      max-width: 100%;
-      height: auto;
-      margin: 0 auto;
-      object-fit: contain;
-      filter: drop-shadow(0 18px 54px rgba(0, 0, 0, 0.78));
-    }
-
-    .jlr-wordmark-jaguar-image {
-      width: clamp(178px, 15.5vw, 264px);
-      opacity: 0.95;
-    }
-
-    .jlr-panel-cta {
-      position: absolute;
-      left: 50%;
-      bottom: clamp(44px, 7.4vh, 84px);
-      display: grid;
-      justify-items: center;
-      gap: 0;
-      color: rgba(255, 255, 255, 0.92);
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.22em;
-      line-height: 1.25;
-      text-align: center;
-      text-transform: uppercase;
-      text-shadow: 0 12px 34px rgba(0, 0, 0, 0.80);
-      transform: translateX(-50%);
-      transition: transform 0.28s ease, color 0.28s ease;
-      white-space: nowrap;
-    }
-
-    .jlr-panel:hover .jlr-panel-cta {
-      color: #fff;
-      transform: translate(-50%, -4px);
     }
 
     .garage-connect {
@@ -1468,10 +1681,40 @@
       line-height: 1;
     }
 
+    .connected-hero-grid .connected-vehicle-card {
+      min-height: 420px;
+      height: auto;
+      overflow: hidden;
+      border-radius: 22px;
+    }
+
+    .connected-hero-grid .connected-vehicle-card img {
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+    }
+
+    .connected-hero-grid .connected-vehicle-card .vehicle-summary {
+      left: clamp(18px, 2vw, 28px);
+      right: clamp(18px, 2vw, 28px);
+      bottom: clamp(18px, 2vw, 28px);
+      gap: 0.45rem;
+    }
+
+    .connected-hero-grid .connected-vehicle-card .vehicle-summary h1 {
+      font-size: clamp(2rem, 3.5vw, 4rem);
+      line-height: 1;
+    }
+
+    .connected-hero-grid .connected-vehicle-card .vehicle-summary p {
+      font-size: clamp(0.9rem, 1.1vw, 1.15rem);
+      line-height: 1.28;
+    }
+
     .compact-controls {
-      padding: 22px;
+      padding: 1rem;
       display: grid;
-      gap: 12px;
+      gap: 0.7rem;
       align-content: center;
     }
 
@@ -2161,59 +2404,30 @@
       outline: 3px solid rgba(176, 139, 85, 0.18);
     }
 
-    .technical-status {
-      padding: clamp(58px, 8vw, 96px) 0;
-      background: var(--jlr-cream);
-      color: #050607;
-    }
-
-    .technical-shell {
-      width: min(100% - 40px, 920px);
-      margin: 0 auto;
-    }
-
-    .technical-card {
-      border: 1px solid #d9cdbc;
-      border-radius: 22px;
-      background: var(--jlr-cream);
-      padding: clamp(24px, 4vw, 34px);
-      box-shadow: 0 26px 80px rgba(17, 19, 18, 0.08);
-    }
-
-    .technical-card h2 {
-      margin: 0 0 22px;
-      color: #050607;
-      font-size: clamp(28px, 3vw, 44px);
-      font-weight: 400;
-      letter-spacing: 0;
-      text-transform: none;
-    }
-
-    .technical-status .metrics {
-      gap: 14px;
-    }
-
-    .technical-status .metric {
-      min-height: 116px;
-      border-color: #d9cdbc;
-      background: #fffdf8;
-      padding: 16px;
-      border-radius: 16px;
-    }
-
-    .technical-status .metric span {
-      color: #6d6253;
-      font-size: 16px;
-      letter-spacing: 0;
-      text-transform: none;
-    }
-
-    .technical-status .metric strong {
-      color: #050607;
-      font-size: 28px;
-    }
-
     @media (max-width: 1180px) {
+      .connected-hero-copy,
+      .connected-hero-grid,
+      .vehicle-status-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .connected-hero-grid > *,
+      .owner-profile-card,
+      .vehicle-intelligence-panel,
+      .connected-vehicle-card,
+      .connected-hero-grid .connected-vehicle-card {
+        min-height: auto;
+      }
+
+      .connected-vehicle-card img,
+      .connected-hero-grid .connected-vehicle-card img {
+        min-height: 360px;
+      }
+
+      .status-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .layout {
         grid-template-columns: 290px minmax(420px, 1fr);
       }
@@ -2275,28 +2489,8 @@
     }
 
     @media (max-width: 1024px) {
-      .jlr-panel-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .owner-entry {
         min-height: auto;
-      }
-
-      .jlr-panel {
-        min-height: 56vh;
-      }
-
-      .jlr-panel:nth-child(odd) {
-        border-left: 0;
-      }
-
-      .jlr-panel:nth-child(n + 3) {
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .jlr-panel::before,
-      .jlr-panel-cta {
-        transition: none;
       }
     }
 
@@ -2308,52 +2502,6 @@
       .jlr-logo img {
         height: clamp(40px, 12vw, 50px);
         max-width: 70vw;
-      }
-
-      .jlr-panel-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .jlr-panel {
-        min-height: 72vh;
-        border-left: 0 !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
-      }
-
-      .jlr-panel:first-child {
-        border-top: 0;
-      }
-
-      .jlr-brand-name {
-        font-size: clamp(29px, 9vw, 44px);
-      }
-
-      .jlr-wordmark-range {
-        font-size: clamp(23px, 7.1vw, 38px);
-        letter-spacing: 0.25em;
-        transform: translateX(0.125em) scaleX(1.04);
-      }
-
-      .jlr-wordmark-defender {
-        font-size: clamp(31px, 9vw, 46px);
-        letter-spacing: 0.045em;
-        transform: translateX(0.025em) scaleX(1.06);
-      }
-
-      .jlr-wordmark-discovery {
-        font-size: clamp(29px, 8.3vw, 44px);
-        letter-spacing: 0.075em;
-        transform: translateX(0.038em) scaleX(1.08);
-      }
-
-      .jlr-wordmark-jaguar-image {
-        width: clamp(176px, 48vw, 248px);
-      }
-
-      .jlr-panel-cta {
-        bottom: 42px;
-        font-size: 11px;
-        white-space: normal;
       }
 
       .garage-card {
@@ -2478,39 +2626,137 @@
     }
 
     @media (max-width: 620px) {
-      .technical-status .metrics {
+      .connected-vehicle-hero {
+        padding-inline: 14px;
+      }
+
+      .connected-vehicle-card,
+      .connected-vehicle-card img {
+        min-height: 360px;
+      }
+
+      .status-summary-grid {
         grid-template-columns: 1fr;
       }
+
     }
   </style>
 </head>
 <body>
-  <section class="jlr-landing" aria-label="JLR brand selection">
+  <section class="jlr-landing owner-entry" aria-label="JLR owner entry">
     <header class="jlr-header">
-      <a class="jlr-logo" href="#owner-world" aria-label="JLR home">
+      <a class="jlr-logo" href="#connected-vehicle-hero" aria-label="JLR home">
         <img src="assets/jlr-official-logo.png" alt="JLR">
       </a>
     </header>
-    <div class="jlr-panel-grid">
-      <a class="jlr-panel jlr-range" href="https://www.rangerover.com/es-es/index.html" aria-label="Explore Range Rover">
-        <h1 class="jlr-brand-name"><span class="jlr-wordmark jlr-wordmark-range">Range Rover</span></h1>
-        <span class="jlr-panel-cta">Explore Range Rover</span>
-      </a>
-      <a class="jlr-panel jlr-defender" href="https://www.landrover.es/defender/index.html" aria-label="Explore Defender">
-        <h1 class="jlr-brand-name"><span class="jlr-wordmark jlr-wordmark-defender">Defender</span></h1>
-        <span class="jlr-panel-cta">Explore Defender</span>
-      </a>
-      <a class="jlr-panel jlr-discovery" href="https://www.landrover.es/discovery/index.html" aria-label="Explore Discovery">
-        <h1 class="jlr-brand-name"><span class="jlr-wordmark jlr-wordmark-discovery">Discovery</span></h1>
-        <span class="jlr-panel-cta">Explore Discovery</span>
-      </a>
-      <a class="jlr-panel jlr-jaguar" href="https://www.jaguar.com/es-es/jdx/index.html" aria-label="Explore Jaguar">
-        <h1 class="jlr-brand-name">
-          <img class="jlr-wordmark-image jlr-wordmark-jaguar-image" src="assets/jaguar-wordmark.png" alt="Jaguar">
-        </h1>
-        <span class="jlr-panel-cta">Explore Jaguar</span>
-      </a>
-    </div>
+
+    <section class="connected-vehicle-hero" id="connected-vehicle-hero" aria-label="Connected vehicle hero">
+      <div class="connected-hero-copy">
+        <p class="eyebrow">PRIVATE OWNER CLUB</p>
+      </div>
+
+      <div class="connected-hero-grid">
+        <section class="owner-profile-card" aria-label="Owner profile">
+          <div>
+            <span class="eyebrow">Welcome back,</span>
+            <h2>Rosa Maria</h2>
+          </div>
+          <dl>
+            <div>
+              <dt>Connected model</dt>
+              <dd id="vehicleTitle">Defender 110 P400e</dd>
+            </div>
+            <div>
+              <dt>Owner profile</dt>
+              <dd id="ownerProfileText">Culture, premium adventure and refined outdoor experiences</dd>
+            </div>
+            <div>
+              <dt>JLR points</dt>
+              <dd id="ownerPoints">8,450</dd>
+            </div>
+            <div>
+              <dt>Invitations</dt>
+              <dd id="ownerInvitations">2 available</dd>
+            </div>
+          </dl>
+          <span class="connected-badge">Connected</span>
+        </section>
+
+        <section class="owner-context-visual owner-model-visual vehicle-visual vehicle-defender connected-vehicle-card" id="vehicleVisual" aria-label="Selected owner vehicle">
+          <img id="vehicleHeroImage" src="assets/owner-defender.png?v=defender-20260703" alt="Defender 110 P400e on a premium route">
+          <div class="vehicle-summary">
+            <span class="eyebrow">CONNECTED GARAGE</span>
+            <h1 id="modelSummaryTitle">Defender 110 P400e</h1>
+            <p><span id="heroLocation">Madrid</span> · <span id="heroMileage">24,680 km</span> · ID <span id="heroCarId">LR-OWN-4826</span></p>
+            <p id="modelSummaryText">Premium adventure, outdoor lifestyle and authentic exploration.</p>
+            <span class="connected-badge">Connected</span>
+          </div>
+        </section>
+
+        <aside class="vehicle-intelligence-panel" aria-label="Vehicle intelligence">
+          <p class="eyebrow">Vehicle intelligence</p>
+          <dl>
+            <div>
+              <dt>Model</dt>
+              <dd id="infoModel">Defender 110 P400e</dd>
+            </div>
+            <div>
+              <dt>Power</dt>
+              <dd id="infoPower">404 PS / 297 kW</dd>
+            </div>
+            <div>
+              <dt>Torque</dt>
+              <dd id="infoTorque">640 Nm</dd>
+            </div>
+            <div>
+              <dt>Powertrain</dt>
+              <dd id="infoPowertrain">Plug-in Hybrid AWD</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd id="infoLocation">Madrid</dd>
+            </div>
+            <div>
+              <dt>Car ID</dt>
+              <dd id="vehicleSub">LR-OWN-4826</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <section class="vehicle-status-summary" aria-label="VehicleStatusSummary">
+        <div class="status-summary-head">
+          <p class="eyebrow">Connected status</p>
+          <h2>Current vehicle status</h2>
+        </div>
+        <div class="status-summary-grid" id="heroMetrics"></div>
+      </section>
+
+      <div class="connected-car-actions" aria-label="Connected car actions">
+        <button class="connected-action-button" type="button" data-connected-action="location">Locate my vehicle</button>
+        <button class="connected-action-button" type="button" data-connected-action="trip">Can I make this trip?</button>
+      </div>
+
+      <details class="demo-vehicle-selector">
+        <summary>Change demo vehicle</summary>
+        <div class="owner-model-controls compact-controls">
+          <label class="field" for="modelSelect">
+            <span>Model</span>
+            <select id="modelSelect">
+              <option value="defender">Defender 110 P400e</option>
+              <option value="sport">Range Rover Sport</option>
+              <option value="evoque">Range Rover Evoque</option>
+            </select>
+          </label>
+          <label class="field" for="carIdInput">
+            <span>Car ID</span>
+            <input id="carIdInput" type="text" value="LR-OWN-4826" placeholder="E.g. LR-8742-MAD" autocomplete="off">
+          </label>
+          <button class="sync-button" type="button" data-command="sync">Sync ID</button>
+          <small id="sessionLabel">Defender 110 P400e - LR-OWN-4826</small>
+        </div>
+      </details>
+    </section>
   </section>
 
   <section class="owner-world" id="owner-world" aria-label="Land Rover Owner World">
@@ -2520,44 +2766,6 @@
         <h2>Land Rover Owner World</h2>
       </div>
       <p>A private owner experience combining cultural invitations, intelligent concierge support, curated Land Rover drives and build-your-own opportunities.</p>
-    </div>
-
-    <div class="owner-context-panel">
-      <section class="owner-context-card" aria-label="Owner context">
-        <div>
-          <span class="eyebrow">Welcome back</span>
-          <h3>Rosa Maria</h3>
-          <p>Connected model: <strong id="vehicleTitle">Defender 110 P400e</strong></p>
-          <p id="vehicleSub">ID LR-OWN-4826</p>
-        </div>
-        <span class="connected-badge">Connected</span>
-      </section>
-
-      <section class="owner-context-visual owner-model-visual vehicle-visual vehicle-defender" id="vehicleVisual" aria-label="Selected owner vehicle">
-        <img id="vehicleHeroImage" src="assets/owner-defender.png?v=defender-20260703" alt="Defender 110 P400e on a premium route">
-        <div class="vehicle-summary">
-          <span class="eyebrow">Connected garage</span>
-          <h1 id="modelSummaryTitle">Defender 110 P400e</h1>
-          <p id="modelSummaryText">Premium adventure, nature and authentic outdoor living.</p>
-        </div>
-      </section>
-
-      <div class="owner-model-controls compact-controls">
-        <label class="field" for="modelSelect">
-          <span>Model</span>
-          <select id="modelSelect">
-            <option value="defender">Defender 110 P400e</option>
-            <option value="sport">Range Rover Sport</option>
-            <option value="evoque">Range Rover Evoque</option>
-          </select>
-        </label>
-        <label class="field" for="carIdInput">
-          <span>Car ID</span>
-          <input id="carIdInput" type="text" value="LR-OWN-4826" placeholder="E.g. LR-8742-MAD" autocomplete="off">
-        </label>
-        <button class="sync-button" type="button" data-command="sync">Sync ID</button>
-        <small id="sessionLabel">Defender 110 P400e - LR-OWN-4826</small>
-      </div>
     </div>
 
     <section class="next-best-action" aria-label="Next Best Action" hidden>
@@ -2603,15 +2811,6 @@
     </div>
   </section>
 
-  <section class="technical-status" id="technical-status" aria-label="Vehicle technical status">
-    <div class="technical-shell">
-      <div class="technical-card">
-        <h2>Vehicle Status</h2>
-        <div class="metrics" id="metrics"></div>
-      </div>
-    </div>
-  </section>
-
   <script>
     const vehicles = {
       defender: {
@@ -2639,10 +2838,17 @@
           model: "Defender 110 P400e",
           carId: "LR-OWN-4826",
           location: "Madrid",
+          lastKnownLocation: "Madrid, Spain",
+          lastLocationUpdate: "4 minutes ago",
+          locationConfidence: "High",
           mileage: 24680,
           serviceDueKm: 1320,
           tyresCondition: 68,
           phevBattery: 92,
+          fuelLevel: 68,
+          estimatedElectricRangeKm: 45,
+          estimatedTotalRangeKm: 520,
+          suggestedRouteDistanceKm: 96,
           power: {
             ps: 404,
             kw: 297,
@@ -2702,11 +2908,18 @@
           model: "Range Rover Sport",
           carId: "LR-OWN-4826",
           location: "Barcelona",
+          lastKnownLocation: "Barcelona, Spain",
+          lastLocationUpdate: "7 minutes ago",
+          locationConfidence: "High",
           mileage: 31420,
           serviceDueKm: null,
           serviceDueText: "3 months",
           tyresCondition: 61,
           phevBattery: null,
+          fuelLevel: 74,
+          estimatedElectricRangeKm: 42,
+          estimatedTotalRangeKm: 540,
+          suggestedRouteDistanceKm: 118,
           power: {
             ps: 460,
             kw: 338,
@@ -2766,11 +2979,18 @@
           model: "Range Rover Evoque",
           carId: "LR-OWN-4826",
           location: "Valencia",
+          lastKnownLocation: "Valencia, Spain",
+          lastLocationUpdate: "5 minutes ago",
+          locationConfidence: "High",
           mileage: 18905,
           serviceDueKm: null,
           serviceDueText: "5 months",
           tyresCondition: 72,
           phevBattery: null,
+          fuelLevel: 68,
+          estimatedElectricRangeKm: 0,
+          estimatedTotalRangeKm: 610,
+          suggestedRouteDistanceKm: 84,
           power: {
             ps: 309,
             kw: 227,
@@ -3379,7 +3599,7 @@
     const inputEl = document.querySelector("#chatInput");
     const modelSelectEl = document.querySelector("#modelSelect");
     const carIdInputEl = document.querySelector("#carIdInput");
-    const metricsEl = document.querySelector("#metrics");
+    const heroMetricsEl = document.querySelector("#heroMetrics");
     const nextBestSummaryEl = document.querySelector("#nextBestSummary");
     const nextBestActionsEl = document.querySelector("#nextBestActions");
     const culturalEventsEl = document.querySelector("#culturalEvents");
@@ -3403,11 +3623,12 @@
 
     function updateVehicleIdentity() {
       const data = vehicle();
+      const profile = data.profile;
       const idText = currentCarId();
       document.querySelector("#vehicleTitle").textContent = data.model;
-      document.querySelector("#vehicleSub").textContent = `ID ${idText}`;
+      document.querySelector("#vehicleSub").textContent = idText;
       document.querySelector("#sessionLabel").textContent = `${data.model} - ${idText}`;
-      vehicleVisualEl.className = `owner-context-visual owner-model-visual vehicle-visual vehicle-${activeVehicle}`;
+      vehicleVisualEl.className = `owner-context-visual owner-model-visual vehicle-visual connected-vehicle-card vehicle-${activeVehicle}`;
       const nextHeroImage = heroImageUrl(data);
       if (vehicleHeroImageEl.getAttribute("src") !== nextHeroImage) {
         vehicleHeroImageEl.src = nextHeroImage;
@@ -3415,6 +3636,17 @@
       vehicleHeroImageEl.alt = data.heroAlt;
       modelSummaryTitleEl.textContent = data.model;
       modelSummaryTextEl.textContent = modelLifestyleActivities[activeVehicle]?.positioning || data.ownerUse;
+      document.querySelector("#ownerProfileText").textContent = modelLifestyleActivities[activeVehicle]?.positioning || profile.character;
+      document.querySelector("#ownerPoints").textContent = data.jlrPoints;
+      document.querySelector("#ownerInvitations").textContent = data.jlrInvites.replace("invitations", "available");
+      document.querySelector("#heroLocation").textContent = data.location;
+      document.querySelector("#heroMileage").textContent = data.km;
+      document.querySelector("#heroCarId").textContent = idText;
+      document.querySelector("#infoModel").textContent = data.model;
+      document.querySelector("#infoPower").textContent = `${profile.power.ps} PS / ${profile.power.kw} kW`;
+      document.querySelector("#infoTorque").textContent = `${profile.power.torqueNm} Nm`;
+      document.querySelector("#infoPowertrain").textContent = `${profile.type} ${profile.drivetrain}`;
+      document.querySelector("#infoLocation").textContent = data.location;
       if (modelSelectEl.value !== activeVehicle) modelSelectEl.value = activeVehicle;
       if (carIdInputEl.value !== carId) carIdInputEl.value = carId;
     }
@@ -3441,14 +3673,25 @@
       renderDriveCards();
     }
 
-    function renderMetrics() {
-      metricsEl.innerHTML = "";
-      vehicle().metrics.forEach(([label, value]) => {
-        const metric = document.createElement("div");
-        metric.className = "metric";
-        metric.innerHTML = `<span>${label}</span><strong>${value}</strong>`;
-        metricsEl.append(metric);
+    const statusExplanations = {
+      Mileage: "Updated today",
+      Service: "Until next service",
+      Tyres: "Good condition",
+      "PHEV battery": "Charge level"
+    };
+
+    function VehicleStatusSummary(container, metrics) {
+      container.innerHTML = "";
+      metrics.forEach(([label, value]) => {
+        const metric = document.createElement("article");
+        metric.className = "status-summary-card";
+        metric.innerHTML = `<span>${label}</span><strong>${value}</strong><small>${statusExplanations[label] || "Current status"}</small>`;
+        container.append(metric);
       });
+    }
+
+    function renderMetrics() {
+      VehicleStatusSummary(heroMetricsEl, vehicle().metrics);
     }
 
     function renderNextBestActions() {
@@ -4141,6 +4384,76 @@
       window.location.href = data.mapsUrl;
     }
 
+    function closeConnectedModal() {
+      document.querySelector(".connected-modal-backdrop")?.remove();
+    }
+
+    function metricCard(label, value) {
+      return `<div class="metric-card"><span>${label}</span><strong>${value}</strong></div>`;
+    }
+
+    function showConnectedAction(action) {
+      closeConnectedModal();
+      const data = vehicle();
+      const profile = data.profile;
+      const location = profile.lastKnownLocation || `${data.location}, Spain`;
+      const locationMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
+      const tripMapUrl = "https://www.google.com/maps/dir/?api=1&origin=Madrid,Spain&destination=Sierra+Norte+de+Madrid";
+      const battery = profile.phevBattery == null ? "Not reported" : `${profile.phevBattery}%`;
+      const fuel = profile.fuelLevel == null ? `${profile.tyresCondition}%` : `${profile.fuelLevel}%`;
+      const electricRange = profile.estimatedElectricRangeKm ? `${profile.estimatedElectricRangeKm} km` : "Model dependent";
+      const totalRange = `${profile.estimatedTotalRangeKm || 520} km`;
+      const routeDistance = `${profile.suggestedRouteDistanceKm || 96} km`;
+
+      const backdrop = document.createElement("div");
+      backdrop.className = "connected-modal-backdrop";
+      backdrop.dataset.connectedModal = action;
+      backdrop.innerHTML = action === "location" ? `
+        <article class="connected-modal" role="dialog" aria-modal="true" aria-label="Vehicle location">
+          <p class="eyebrow">Connected vehicle</p>
+          <h3>Vehicle location</h3>
+          <p>Your ${data.model} is currently parked in ${data.location}.</p>
+          <div class="metric-grid">
+            ${metricCard("Last updated", profile.lastLocationUpdate || "4 minutes ago")}
+            ${metricCard("Location confidence", profile.locationConfidence || "High")}
+            ${metricCard("Vehicle", data.model)}
+            ${metricCard("Car ID", currentCarId())}
+          </div>
+          <p class="connected-modal-note">Connected vehicle data simulated for demo purposes.</p>
+          <div class="connected-modal-actions">
+            <a class="primary" href="${locationMapUrl}" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            <button type="button" data-connected-close>Close</button>
+          </div>
+        </article>
+      ` : `
+        <article class="connected-modal" role="dialog" aria-modal="true" aria-label="Trip range check">
+          <p class="eyebrow">Connected route check</p>
+          <h3>Trip range check</h3>
+          <label>
+            <span>Destination or route</span>
+            <input value="Sierra Norte de Madrid" aria-label="Enter destination or route" placeholder="Enter destination or route">
+          </label>
+          <p>Yes. Your ${data.model} can comfortably complete this trip with the current fuel and battery level.</p>
+          <div class="metric-grid">
+            ${metricCard("Current battery", battery)}
+            ${metricCard("Fuel level", fuel)}
+            ${metricCard("Electric range", electricRange)}
+            ${metricCard("Estimated total range", totalRange)}
+            ${metricCard("Route distance", routeDistance)}
+            ${metricCard("Status", "Trip possible")}
+          </div>
+          <p>You may use electric mode for the urban section and hybrid mode for the scenic route.</p>
+          <p class="connected-modal-note">Connected vehicle data simulated for demo purposes.</p>
+          <div class="connected-modal-actions">
+            <a class="primary" href="${tripMapUrl}" target="_blank" rel="noopener noreferrer">Open route in Maps</a>
+            <button type="button" data-connected-plan-route>Ask concierge to plan this route</button>
+            <button type="button" data-connected-close>Close</button>
+          </div>
+        </article>
+      `;
+      document.body.append(backdrop);
+    }
+
     function confirmSchedule(card) {
       const day = card.querySelector("[data-schedule-day]");
       const time = card.querySelector("[data-schedule-time]");
@@ -4186,6 +4499,30 @@
     });
 
     document.addEventListener("click", (event) => {
+      const connectedActionButton = event.target.closest("[data-connected-action]");
+      if (connectedActionButton) {
+        showConnectedAction(connectedActionButton.dataset.connectedAction);
+        return;
+      }
+
+      if (event.target.closest("[data-connected-close]")) {
+        closeConnectedModal();
+        return;
+      }
+
+      if (event.target.closest("[data-connected-plan-route]")) {
+        closeConnectedModal();
+        sendMessage("Plan a route to Sierra Norte de Madrid with my current fuel and battery level");
+        document.querySelector("#owner-concierge")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      const connectedBackdrop = event.target.closest(".connected-modal-backdrop");
+      if (connectedBackdrop && event.target === connectedBackdrop) {
+        closeConnectedModal();
+        return;
+      }
+
       const promptButton = event.target.closest("[data-prompt]");
       if (promptButton) {
         sendMessage(promptButton.dataset.prompt);
@@ -4207,6 +4544,10 @@
           ctaLabel: commandButton.textContent.trim()
         });
       }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeConnectedModal();
     });
 
     Object.entries(vehicles).forEach(([key, data]) => {
