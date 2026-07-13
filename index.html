@@ -1325,6 +1325,15 @@
       border: 1px solid rgba(216, 189, 122, 0.22);
     }
 
+    .place-card.image-missing {
+      min-height: 180px;
+      display: grid;
+      align-content: end;
+      background:
+        linear-gradient(145deg, rgba(216, 189, 122, 0.16), rgba(255, 248, 232, 0.045)),
+        #111810;
+    }
+
     .place-card img {
       width: 100%;
       height: 180px;
@@ -3548,12 +3557,12 @@
           {
             name: "El Berrueco",
             descriptor: "La Siega · rural heritage event",
-            image: "assets/images/el-berrueco.png"
+            image: "/images/el-berrueco.jpg"
           },
           {
             name: "Riosequillo",
             descriptor: "Summer stop near Buitrago del Lozoya",
-            image: "assets/images/riosequillo.png"
+            image: "/images/riosequillo.jpg"
           }
         ],
         itinerary: [
@@ -4104,7 +4113,7 @@
       const places = plan.places
         .map((place) => `
           <article class="place-card">
-            <img src="${place.image}" alt="${place.name}">
+            <img src="${place.image}" alt="${place.name}" onerror="this.style.display='none'; this.parentElement.classList.add('image-missing');">
             <div class="place-meta">
               <h4>${place.name}</h4>
               <p>${place.descriptor}</p>
