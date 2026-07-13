@@ -1242,6 +1242,7 @@
       background: rgba(255, 255, 255, 0.06);
       line-height: 1.48;
       font-size: 15px;
+      white-space: pre-line;
       overflow-wrap: anywhere;
     }
 
@@ -1249,6 +1250,136 @@
       background: var(--gold);
       color: #101512;
       border-color: var(--gold);
+    }
+
+    .message-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .message-actions button,
+    .message-actions a {
+      min-height: 36px;
+      border: 1px solid rgba(216, 196, 139, 0.44);
+      border-radius: 999px;
+      background: rgba(216, 196, 139, 0.12);
+      color: #f7f0df;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 850;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .message-actions button:hover,
+    .message-actions a:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #101512;
+    }
+
+    .weekend-plan-card {
+      margin-top: 1rem;
+      border: 1px solid rgba(216, 189, 122, 0.32);
+      border-radius: 24px;
+      padding: 1.25rem;
+      background: rgba(255, 248, 232, 0.04);
+    }
+
+    .weekend-plan-card h3 {
+      margin: 0.35rem 0 0.55rem;
+      color: #f7f1e6;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 450;
+      line-height: 1.05;
+    }
+
+    .weekend-plan-card > p {
+      margin: 0;
+      color: rgba(247, 241, 230, 0.78);
+      line-height: 1.45;
+    }
+
+    .weekend-itinerary {
+      margin: 1rem 0 0;
+      padding-left: 1.1rem;
+      color: rgba(247, 241, 230, 0.8);
+      display: grid;
+      gap: 0.35rem;
+      line-height: 1.4;
+    }
+
+    .weekend-plan-places {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .place-card {
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255, 248, 232, 0.06);
+      border: 1px solid rgba(216, 189, 122, 0.22);
+    }
+
+    .place-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .place-meta {
+      padding: 0.9rem 1rem 1rem;
+    }
+
+    .place-meta h4 {
+      margin: 0 0 0.25rem;
+      color: #f7f1e6;
+      font-size: 1.1rem;
+      line-height: 1.1;
+    }
+
+    .place-meta p {
+      margin: 0;
+      color: rgba(247, 241, 230, 0.72);
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .weekend-plan-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .weekend-plan-actions a,
+    .weekend-plan-actions button {
+      min-height: 38px;
+      border: 1px solid rgba(216, 196, 139, 0.44);
+      border-radius: 999px;
+      background: rgba(216, 196, 139, 0.12);
+      color: #f7f0df;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 850;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .weekend-plan-actions .gold-action {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #101512;
+    }
+
+    @media (max-width: 720px) {
+      .weekend-plan-places {
+        grid-template-columns: 1fr;
+      }
     }
 
     .bot-label,
@@ -2659,7 +2790,7 @@
         <section class="owner-profile-card" aria-label="Owner profile">
           <div>
             <span class="eyebrow">Welcome back,</span>
-            <h2>Rosa Maria</h2>
+            <h2 id="ownerName">Raquel</h2>
           </div>
           <dl>
             <div>
@@ -2838,7 +2969,9 @@
           model: "Defender 110 P400e",
           carId: "LR-OWN-4826",
           location: "Madrid",
-          lastKnownLocation: "Madrid, Spain",
+          lastKnownLocation: "C. de Valle de la Fuenfría, 3, Fuencarral-El Pardo, 28034 Madrid",
+          locationDisplay: "C. de Valle de la Fuenfría, 3 · Fuencarral-El Pardo · Madrid",
+          vehicleMapsUrl: "https://www.google.com/maps/search/?api=1&query=C.%20de%20Valle%20de%20la%20Fuenfr%C3%ADa%2C%203%2C%20Fuencarral-El%20Pardo%2C%2028034%20Madrid",
           lastLocationUpdate: "4 minutes ago",
           locationConfidence: "High",
           mileage: 24680,
@@ -3025,6 +3158,10 @@
           ["60 days", "CRM: Velar or Discovery Sport test drive."]
         ]
       }
+    };
+
+    const ownerProfile = {
+      ownerName: "Raquel"
     };
 
     const modelLifestyleActivities = {
@@ -3394,6 +3531,48 @@
 
     const configuratorUrl = "https://www.rangerover.com/lr/es_es/l460_k27/4cy5r/ipr/personalise/bodystyle/?ds_a_caid=23791616803&a_caid=23791616803&ds_engine=google&gclsrc=aw.ds&gad_source=1&gad_campaignid=23791616803&gbraid=0AAAAADBo4TiS4dJgPv7hyhYrmUohiXXG6&gclid=CjwKCAjwu53SBhAhEiwAJzSLNsM8Ot8P2okebeW6dpO-JF9baEFCqwoHr6OnTLvt-WFRgmGPuPbVIBoCCx0QAvD_BwE";
 
+    const weekendPlans = [
+      {
+        id: "sierra-norte-heritage-drive",
+        label: "WEEKEND ESCAPE",
+        vehicleFit: "DEFENDER 110 P400E",
+        title: "Sierra Norte Heritage Drive",
+        subtitle: "La Siega · El Berrueco · Riosequillo",
+        date: "Saturday 18 July 2026",
+        location: "El Berrueco · Buitrago del Lozoya · Riosequillo",
+        category: "Culture, countryside and summer route",
+        image: "assets/land-rover-owner-route.png",
+        description: "A curated Saturday escape from Madrid combining rural heritage, scenic driving and a relaxed summer stop near Buitrago del Lozoya.",
+        whyRelevant: "It fits the Defender profile: authentic, outdoors, cultural and close to nature.",
+        places: [
+          {
+            name: "El Berrueco",
+            descriptor: "La Siega · rural heritage event",
+            image: "assets/images/el-berrueco.png"
+          },
+          {
+            name: "Riosequillo",
+            descriptor: "Summer stop near Buitrago del Lozoya",
+            image: "assets/images/riosequillo.png"
+          }
+        ],
+        itinerary: [
+          "Morning: scenic drive from Madrid to El Berrueco.",
+          "Midday: La Siega countryside event.",
+          "Afternoon: Riosequillo summer stop near Buitrago del Lozoya.",
+          "Return: relaxed drive back to Madrid."
+        ],
+        externalLinks: {
+          officialEvent: "https://www.sierranortemadrid.org/eventos/el-pastoreo-las-navas-de-buitrago-554-914-939-287-446-254-319-499-699-153-735/",
+          riosequillo: "https://arearecreativa.buitrago.org/",
+          maps: "https://www.google.com/maps/dir/?api=1&origin=Madrid,Spain&destination=El+Berrueco,+Madrid&travelmode=driving",
+          riosequilloMaps: "https://www.google.com/maps/search/?api=1&query=%C3%81rea+Recreativa+Riosequillo,+Buitrago+del+Lozoya,+Madrid"
+        },
+        command: "event",
+        primaryLabel: "Send invitation request"
+      }
+    ];
+
     const opportunities = [
       {
         title: "White Glove Test Drive",
@@ -3625,6 +3804,7 @@
       const data = vehicle();
       const profile = data.profile;
       const idText = currentCarId();
+      document.querySelector("#ownerName").textContent = ownerProfile.ownerName;
       document.querySelector("#vehicleTitle").textContent = data.model;
       document.querySelector("#vehicleSub").textContent = idText;
       document.querySelector("#sessionLabel").textContent = `${data.model} - ${idText}`;
@@ -3800,11 +3980,41 @@
     function renderDriveCards() {
       const data = vehicle();
       driveCardsEl.innerHTML = "";
-      sharedDriveExperiences.forEach((experience) => {
+      const experiences = activeVehicle === "defender"
+        ? [...weekendPlans, ...sharedDriveExperiences]
+        : sharedDriveExperiences;
+      experiences.forEach((experience) => {
         const card = document.createElement("article");
         const externalLinksMarkup = renderExternalEventLinks(externalLinksForItem(experience, data));
         card.className = "experience-card drive-experience";
         card.style.setProperty("--card-image", `url("${experience.image}")`);
+        if (experience.id === "sierra-norte-heritage-drive") {
+          card.innerHTML = `
+            <div class="experience-meta">
+              <span>${experience.label}</span>
+              <span>${experience.vehicleFit}</span>
+            </div>
+            <span class="lead-tag">${experience.category}</span>
+            <h4>${experience.title}</h4>
+            <p><strong>${experience.subtitle}</strong></p>
+            <p>${experience.description}</p>
+            <div class="why-relevant">
+              <strong>Why relevant</strong>
+              <span>${experience.whyRelevant}</span>
+            </div>
+            <div class="external-links">
+              <a class="external-link-button" href="${experience.externalLinks.officialEvent}" target="_blank" rel="noopener noreferrer">Open official event ↗</a>
+              <a class="external-link-button" href="${experience.externalLinks.maps}" target="_blank" rel="noopener noreferrer">Open route in Maps ↗</a>
+              <a class="external-link-button" href="${experience.externalLinks.riosequilloMaps}" target="_blank" rel="noopener noreferrer">Add Riosequillo stop ↗</a>
+            </div>
+            <div class="experience-actions">
+              <button type="button" class="gold-action" data-prompt="Plan the Sierra Norte Heritage Drive weekend escape for my Defender">Discuss with concierge</button>
+              <button type="button" data-command="event" data-lead-title="${experience.title}" data-lead-category="${experience.category}">Send invitation request</button>
+            </div>
+          `;
+          driveCardsEl.append(card);
+          return;
+        }
         card.innerHTML = `
           <div class="experience-meta">
             <span>${experience.meta}</span>
@@ -3822,8 +4032,8 @@
       });
     }
 
-    function addMessage(role, text, actions = [], kind = "text") {
-      messages.push({ role, text, actions, kind });
+    function addMessage(role, text, actions = [], kind = "text", planCard = null) {
+      messages.push({ role, text, actions, kind, planCard });
       renderMessages();
     }
 
@@ -3888,6 +4098,36 @@
       return card;
     }
 
+    function buildWeekendPlanCard(plan) {
+      const card = document.createElement("div");
+      card.className = "weekend-plan-card";
+      const places = plan.places
+        .map((place) => `
+          <article class="place-card">
+            <img src="${place.image}" alt="${place.name}">
+            <div class="place-meta">
+              <h4>${place.name}</h4>
+              <p>${place.descriptor}</p>
+            </div>
+          </article>
+        `)
+        .join("");
+      const itinerary = plan.itinerary.map((item) => `<li>${item}</li>`).join("");
+      card.innerHTML = `
+        <p class="eyebrow">${plan.label}</p>
+        <h3>${plan.title}</h3>
+        <p>A curated Defender-style Saturday escape from Madrid, combining rural heritage, scenic driving and a relaxed summer stop.</p>
+        <ul class="weekend-itinerary">${itinerary}</ul>
+        <div class="weekend-plan-places">${places}</div>
+        <div class="weekend-plan-actions">
+          <a href="${plan.externalLinks.maps}" target="_blank" rel="noopener noreferrer">Open route in Maps ↗</a>
+          <a href="${plan.externalLinks.riosequillo}" target="_blank" rel="noopener noreferrer">Riosequillo info ↗</a>
+          <button type="button" data-prompt="Plan the Sierra Norte Heritage Drive weekend escape for my Defender">Discuss with concierge</button>
+        </div>
+      `;
+      return card;
+    }
+
     function renderMessages() {
       messagesEl.innerHTML = "";
       const visibleMessages = messages.slice(-4);
@@ -3900,9 +4140,38 @@
         labelEl.textContent = label;
         const bubble = document.createElement("div");
         bubble.className = "bubble";
-        bubble.textContent = message.text;
+        if (message.text) bubble.textContent = message.text;
         if (message.kind === "scheduler") {
           bubble.append(buildScheduler());
+        }
+        if (message.planCard) {
+          bubble.append(buildWeekendPlanCard(message.planCard));
+        }
+        if (message.actions?.length) {
+          const actionsEl = document.createElement("div");
+          actionsEl.className = "message-actions";
+          message.actions.forEach((action) => {
+            if (action.url) {
+              const link = document.createElement("a");
+              link.href = action.url;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = `${action.label} ↗`;
+              actionsEl.append(link);
+              return;
+            }
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = action.label;
+            if (action.command) {
+              button.dataset.command = action.command;
+              if (action.leadTitle) button.dataset.leadTitle = action.leadTitle;
+              if (action.leadCategory) button.dataset.leadCategory = action.leadCategory;
+            }
+            if (action.prompt) button.dataset.prompt = action.prompt;
+            actionsEl.append(button);
+          });
+          bubble.append(actionsEl);
         }
         article.append(labelEl, bubble);
         messagesEl.append(article);
@@ -3935,7 +4204,7 @@
         ctaLabel,
         createdAt: new Date().toISOString(),
         owner: {
-          name: "Rosa Maria",
+          name: currentVehicleProfile().ownerName,
           carId: currentCarId(),
           model: data.model,
           location: data.location,
@@ -3971,6 +4240,42 @@
       );
     }
 
+    function isWeekendPlanIntent(message) {
+      const text = normaliseText(message);
+      return matches(text, [
+        "weekend",
+        "saturday",
+        "plan",
+        "escape",
+        "summer",
+        "with my car",
+        "with my defender",
+        "fin de semana",
+        "sabado",
+        "escapada",
+        "verano",
+        "con mi coche",
+        "con mi defender",
+        "cap de setmana",
+        "dissabte",
+        "pla",
+        "estiu",
+        "amb el meu cotxe",
+        "amb el defender",
+        "vull una escapada",
+        "que puedo hacer el sabado"
+      ]);
+    }
+
+    function weekendPlanResponse(profile) {
+      const plan = weekendPlans[0];
+      return {
+        text: "",
+        actions: [],
+        planCard: plan
+      };
+    }
+
     function prepareInvitationRequest() {
       addMessage("assistant", invitationPreparedText);
     }
@@ -3984,7 +4289,10 @@
 
     function currentVehicleProfile() {
       const data = vehicle();
-      return data.profile || vehicles.defender.profile;
+      return {
+        ownerName: ownerProfile.ownerName,
+        ...(data.profile || vehicles.defender.profile)
+      };
     }
 
     function eventWithOfficialWebsiteForMessage(message) {
@@ -4013,6 +4321,10 @@
 
       if (isInvitationIntent(userMessage)) {
         return { text: invitationPreparedText, actions: [] };
+      }
+
+      if (profile.model === "Defender 110 P400e" && isWeekendPlanIntent(userMessage)) {
+        return weekendPlanResponse(profile);
       }
 
       if (matches(text, ["cultural", "event", "events", "jazz", "gent", "milan", "design week", "art brussels", "programme", "programa"])) {
@@ -4270,7 +4582,7 @@
       inputEl.value = "";
       window.setTimeout(() => {
         const answer = replyFor(trimmed);
-        addMessage("assistant", answer.text, answer.actions);
+        addMessage("assistant", answer.text, answer.actions, "text", answer.planCard || null);
       }, 180);
     }
 
@@ -4397,7 +4709,8 @@
       const data = vehicle();
       const profile = data.profile;
       const location = profile.lastKnownLocation || `${data.location}, Spain`;
-      const locationMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
+      const locationDisplay = profile.locationDisplay || location;
+      const vehicleMapsUrl = profile.vehicleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
       const tripMapUrl = "https://www.google.com/maps/dir/?api=1&origin=Madrid,Spain&destination=Sierra+Norte+de+Madrid";
       const battery = profile.phevBattery == null ? "Not reported" : `${profile.phevBattery}%`;
       const fuel = profile.fuelLevel == null ? `${profile.tyresCondition}%` : `${profile.fuelLevel}%`;
@@ -4412,16 +4725,17 @@
         <article class="connected-modal" role="dialog" aria-modal="true" aria-label="Vehicle location">
           <p class="eyebrow">Connected vehicle</p>
           <h3>Vehicle location</h3>
-          <p>Your ${data.model} is currently parked in ${data.location}.</p>
+          <p>Your ${data.model} is currently parked at ${location}.</p>
           <div class="metric-grid">
             ${metricCard("Last updated", profile.lastLocationUpdate || "4 minutes ago")}
             ${metricCard("Location confidence", profile.locationConfidence || "High")}
+            ${metricCard("Location", locationDisplay)}
             ${metricCard("Vehicle", data.model)}
             ${metricCard("Car ID", currentCarId())}
           </div>
           <p class="connected-modal-note">Connected vehicle data simulated for demo purposes.</p>
           <div class="connected-modal-actions">
-            <a class="primary" href="${locationMapUrl}" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            <a class="primary" href="${vehicleMapsUrl}" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a>
             <button type="button" data-connected-close>Close</button>
           </div>
         </article>
@@ -4558,7 +4872,7 @@
     setVehicle(activeVehicle);
     addMessage(
       "assistant",
-      "Welcome. How may I assist you today?"
+      `Good afternoon, ${currentVehicleProfile().ownerName}.`
     );
   </script>
   <script type="module" src="/src/main.js"></script>
